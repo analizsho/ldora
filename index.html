@@ -4,9 +4,9 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
-<meta name="description" content="آنالیز هوشمند پوست و مو لدورا با دستگاه Lizze HAIR DECODE — گزارش و روتین شخصی، فروشگاه محصولات اصل L'DORA با قیمت رسمی PMLM و پرداخت کارت‌به‌کارت." />
+<meta name="description" content="آنالیز شو؛ آنالیز هوشمند پوست و مو لدورا با دستگاه Lizze HAIR DECODE — گزارش و روتین شخصی، فروشگاه محصولات اصل L'DORA با قیمت رسمی PMLM و پرداخت کارت‌به‌کارت." />
 <link rel="icon" href="data:," />
-<title>آنالیز هوشمند پوست و مو لدورا</title>
+<title>آنالیز شو — آنالیز هوشمند پوست و مو لدورا</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700;800;900&display=swap" rel="stylesheet" />
@@ -72,8 +72,8 @@
 
   /* هیرو */
   .hero{background:linear-gradient(180deg,var(--bg2),var(--bg));border-bottom:1px solid var(--border);overflow:hidden}
-  .hero-in{display:grid;grid-template-columns:1.02fr .98fr;gap:36px;padding-top:44px;padding-bottom:48px;align-items:center}
-  @media (max-width:860px){ .hero-in{grid-template-columns:1fr;padding-top:30px} }
+  .hero-in{display:block;padding-top:44px;padding-bottom:48px}
+  @media (max-width:860px){ .hero-in{padding-top:30px} }
   .eyebrow{display:inline-flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--border);border-radius:999px;padding:5px 14px;font-size:.78rem;font-weight:800;color:var(--accent)}
   .eyebrow::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--gold)}
   .hero h1{font-size:clamp(1.85rem,4.6vw,2.85rem);font-weight:900;margin-top:16px}
@@ -112,10 +112,10 @@
   .ba .lbl.before{inset-inline-start:12px}
   .ba .lbl.after{inset-inline-end:12px}
   .ba-cap{margin-top:10px;text-align:center;line-height:1.9}
-  .hero-photo{position:relative;margin:0;border-radius:20px;overflow:hidden;box-shadow:var(--shadow-lg);border:1px solid var(--border);aspect-ratio:10/10.6;background:var(--surface-alt);animation:floaty 6s ease-in-out infinite}
-  .hero-photo img{width:100%;height:100%;object-fit:cover;object-position:center 16%}
-  .hero-photo .scanline{position:absolute;left:0;right:0;height:13%;z-index:3;pointer-events:none;background:linear-gradient(180deg,transparent,rgba(156,203,159,.4) 55%,rgba(255,255,255,.75));border-bottom:2px solid rgba(255,255,255,.85);animation:scanMove 3.6s ease-in-out infinite}
-  @media (max-width:860px){ .hero-photo{aspect-ratio:10/9.4} }
+  .hero-photo{position:relative;margin:28px 0 0;border-radius:20px;overflow:hidden;box-shadow:var(--shadow-lg);border:1px solid var(--border);aspect-ratio:21/9;background:var(--surface-alt)}
+  .hero-photo img{width:100%;height:100%;object-fit:cover;object-position:center 30%}
+  @media (max-width:860px){ .hero-photo{aspect-ratio:16/10} }
+  @media (max-width:480px){ .hero-photo{aspect-ratio:4/3.2} }
 
   section.block{padding:52px 0 8px}
   .sec-head{margin-bottom:6px}
@@ -436,6 +436,9 @@
   .eitaa-copy{background:var(--surface);color:var(--accent-dark);border:1.5px solid var(--accent);border-radius:12px;padding:12px 18px;font-weight:800;min-height:50px}
 
   /* قفل کد مشاور — قدم قبل از فرم آنالیز */
+  .getcode{margin-top:20px;border-top:1px dashed var(--border-strong);padding-top:18px}
+  .gc-result{margin-top:14px;background:var(--accent-soft);border:1.5px dashed var(--accent);border-radius:16px;padding:16px}
+  .gc-code{font-size:1.7rem;font-weight:900;letter-spacing:.12em;color:var(--accent-dark);margin:6px 0}
   .code-row{display:flex;gap:8px;max-width:27rem;margin:16px auto 0}
   .code-row input{flex:1;text-align:center;font-weight:800;letter-spacing:.04em}
   .code-row .btn{flex:0 0 auto}
@@ -577,7 +580,7 @@
 
 <header class="site">
   <div class="wrap site-in">
-    <span class="brand"><span class="leaf" aria-hidden="true">🌿</span><span>مرکز تخصصی آنالیز پوست و مو لدورا<small>L'DORA SKIN &amp; HAIR ANALYSIS CENTER</small></span></span>
+    <span class="brand"><span class="leaf" aria-hidden="true">🌿</span><span>آنالیز شو<small>آنالیز هوشمند پوست و مو لدورا</small></span></span>
     <nav class="main" aria-label="ناوبری اصلی">
       <a href="#choose">آنالیز</a>
       <a href="#shop">فروشگاه</a>
@@ -596,7 +599,7 @@
   <span class="spark s1" aria-hidden="true">✦</span><span class="spark s2" aria-hidden="true">✦</span><span class="spark s3" aria-hidden="true">✦</span>
   <div class="wrap hero-in">
     <div>
-      <span class="eyebrow">آنالیز هوشمند پوست و مو · با هوش مصنوعی و دستگاه Lizze HAIR DECODE</span>
+      <span class="eyebrow">آنالیز شو · آنالیز هوشمند پوست و مو با هوش مصنوعی و دستگاه Lizze HAIR DECODE</span>
       <h1>زیبایی پوست و مو،<br /><span class="hl">با شناخت دقیق‌تر شروع می‌شود</span></h1>
       <p class="lead">با کمک هوش مصنوعی، وضعیت پوست و موی خود را بررسی کنید و مراقبت مناسب خود را بشناسید.</p>
       <div class="cta-row">
@@ -613,40 +616,10 @@
       <p class="small dim" style="margin-top:8px">اعداد بالا نمونه نمایشی از قالب گزارش آنالیزه.</p>
       <p class="note" style="max-width:34rem">🤝 آنالیز و گزارشت <b>کاملاً رایگانه</b> و لازم نیست چیزی بخری تا گزارشت رو بگیری؛ گزارش مال خودته و پیشت می‌مونه. ۳ روز اولِ همراهی و پیگیریت هم رایگانه؛ از روز چهارم، ادامه‌ی همراهی تخصصی با <a href="#club" style="font-weight:900">اشتراک باشگاه</a> فعال می‌شه. اگه خودت خواستی، روتینت رو با محصول‌های لدورا می‌چینیم و حتی قسطی هم می‌تونی ببری — انتخاب همیشه با خودته.</p>
     </div>
-    <div>
-      <figure class="hero-photo" id="heroStage" data-view="base">
-        <div class="stage-media" id="stageMedia">
-          <img class="base-img" id="baseImg" src="assets/hero-main.jpg" alt="مدل مرکز لدورا با روسری و پوشش سبز مریم‌گلی پشت میز آرایش، کنار محصولات اصل L'DORA" />
-          <img class="macro-img" id="macroSkin" src="assets/skin-macro.jpg" alt="نمای ماکروی واقعی از بافت پوست گونه و منافذ آن" loading="lazy" />
-          <img class="macro-img" id="macroHair" src="assets/hair-macro.jpg" alt="نمای ماکروی واقعی از تارهای مو" loading="lazy" />
-        </div>
-        <span class="scanline base-only" aria-hidden="true"></span>
-        <span class="float-chip c1 base-only" aria-hidden="true">✨ گزارش شخصی‌سازی‌شده</span>
-        <span class="float-chip c2 base-only" aria-hidden="true">🔬 بزرگ‌نمایی ×۲۰۰ دستگاه</span>
-        <button type="button" class="hotspot face base-only" id="hsFace" aria-label="تحلیل پوست — زوم روی گونه و دیدن بافت واقعی پوست">🔍<span class="hs-label">تحلیل پوست</span></button>
-        <button type="button" class="hotspot hair base-only" id="hsHair" aria-label="تحلیل مو — دیدن نمای ماکروی تارهای مو">🔍<span class="hs-label">تحلیل مو</span></button>
-        <span class="hero-hint base-only" aria-hidden="true">🔍 روی گونه‌ش بزن و بافت واقعی پوست رو از نزدیک ببین؛ برای مو هم دکمه‌ی «تحلیل مو» رو بزن</span>
-        <div class="stage-tabs" role="tablist" aria-label="انتخاب نمای هیرو">
-          <button type="button" role="tab" id="tabBase" aria-selected="true">نمای اصلی</button>
-          <button type="button" role="tab" id="tabSkin" aria-selected="false">🌿 تحلیل پوست</button>
-          <button type="button" role="tab" id="tabHair" class="tab-hair" aria-selected="false">💇‍♀️ تحلیل مو</button>
-        </div>
-        <section class="xpanel" id="xPanel" hidden aria-live="polite">
-          <div class="xp-head">
-            <div>
-              <span class="xp-kicker" id="xpKicker">نمای ماکرو · بافت واقعی پوست</span>
-              <h3 id="xpTitle">تحلیل پوست</h3>
-            </div>
-            <button type="button" class="xp-back" id="xpBack">→ بازگشت به نمای اصلی</button>
-          </div>
-          <p class="xp-sub" id="xpSub"></p>
-          <ul class="xp-list" id="xpList"></ul>
-          <p class="xp-note">این‌ها شاخص‌هایی‌ان که توی آنالیز بررسی می‌شن؛ نتیجه‌ی واقعیِ پوست و موی تو فقط بعد از ارسال عکس خودت مشخص می‌شه — اینجا هیچ عدد و نتیجه‌ای از پیش ساخته نشده 🌿</p>
-          <button type="button" class="btn btn-primary xp-cta" id="xpCta">شروع آنالیز پوست</button>
-        </section>
-      </figure>
-      <p class="ba-cap small dim">اینجا قراره پوست خودت بدرخشه ✨ پیشرفت واقعی تو با عکس‌های خودت و امتیازهای خودت توی روز ۲۸ و ۹۰ سنجیده می‌شه؛ اول آنالیزت رو بگیر، بعد روتین مخصوص خودت رو شروع کن.</p>
-    </div>
+    <figure class="hero-photo">
+      <img src="assets/hero-main.jpg" alt="مدل آنالیز شو با روسری و پوشش سبز مریم‌گلی پشت میز آرایش، کنار محصولات اصل L'DORA" />
+    </figure>
+    <p class="ba-cap small dim">اینجا قراره پوست خودت بدرخشه ✨ پیشرفت واقعی تو با عکس‌های خودت و امتیازهای خودت توی روز ۲۸ و ۹۰ سنجیده می‌شه؛ اول آنالیزت رو بگیر، بعد روتین مخصوص خودت رو شروع کن.</p>
   </div>
 </div>
 
@@ -701,7 +674,7 @@
     <div class="card" id="codeGate" style="text-align:center;padding:30px 22px">
       <p style="font-size:2.2rem;margin:0" aria-hidden="true"><span id="lockIco" style="display:inline-block">🔐</span></p>
       <h3 style="font-weight:900;margin-top:6px">آنالیز قفله — اول کد مشاورت رو بزن</h3>
-      <p class="dim" style="margin:6px auto 0;max-width:32rem;line-height:2">آنالیز و گزارش شخصی رو مشاورت (کاظمی) مخصوص خودت انجام می‌ده؛ برای همین اول کدی رو که بهت داده وارد کن تا فرم آنالیزت باز بشه. کد رو نداری؟ از چت پایین صفحه بپرس تا راهنماییت کنم 🌿<br />راستی، <b>فروشگاه برای همه بازه</b> و خریدت اصلاً نیازی به کد نداره.</p>
+      <p class="dim" style="margin:6px auto 0;max-width:32rem;line-height:2">آنالیز و گزارش شخصی رو مشاورت (کاظمی) مخصوص خودت انجام می‌ده؛ برای همین اول کد مخصوص خودت رو وارد کن تا فرم آنالیزت باز بشه. کد نداری؟ همین پایین، با دکمه‌ی «دریافت کد در ایتا» توی چند ثانیه کدت رو بگیر 🌿<br />راستی، <b>فروشگاه برای همه بازه</b> و خریدت اصلاً نیازی به کد نداره.</p>
       <p style="margin-top:14px"><span class="chip" id="codeGateMode" style="background:var(--accent);color:#fff;border-color:var(--accent);font-size:.9rem;padding:6px 16px">مسیر انتخابی تو: آنالیز پوست 🌿</span></p>
       <div class="gate-path" role="group" aria-label="انتخاب مسیر آنالیز">
         <button type="button" id="gateSkin" aria-pressed="true">🌿 آنالیز پوست</button>
@@ -714,7 +687,24 @@
         </div>
       </form>
       <div class="alert" id="codeErr" role="alert" hidden>این کد درست نیست عزیزم 🌿 کدی که مشاورت بهت داده رو یه بار دیگه چک کن و دوباره بزن.</div>
-      <p style="margin-top:12px" class="small">کد نداری؟ <a class="eitaa-link" href="https://eitaa.com/Lonina" target="_blank" rel="noopener" style="font-weight:900">از ایتای فروشگاه بگیرش 📩</a> — مشاورت (کاظمی) کد مخصوص خودت رو برات می‌فرسته.</p>
+      <div class="getcode">
+        <p style="font-weight:900;margin:0;font-size:1.05rem">کد نداری؟ همین‌جا بگیرش 👇</p>
+        <p class="small dim" style="margin:5px auto 0;max-width:32rem;line-height:2">شماره موبایلت رو بنویس و دکمه‌ی «دریافت کد در ایتا» رو بزن؛ کد مخصوص خودت همون لحظه ساخته می‌شه. به‌محض فعال‌شدن اتصال ایتای فروشگاه، کدت خودکار هم توی ایتای خودت میاد، هم توی کانال ایتای فروشگاه ثبت می‌شه. تا اون موقع کدت رو همین‌جا می‌بینی: کپی‌ش کن و توی کادر بالا بزنش تا فرمت باز بشه — یا با دکمه‌ی ایتا بفرستش برای مشاورت (کاظمی) تا برات فعالش کنه.</p>
+        <div class="code-row">
+          <input type="tel" id="gcPhone" placeholder="شماره موبایلت — مثلاً ۰۹۱۲۳۴۵۶۷۸۹" autocomplete="tel" aria-label="شماره موبایل برای دریافت کد" />
+          <button type="button" class="btn btn-primary" id="gcBtn">📩 دریافت کد در ایتا</button>
+        </div>
+        <div class="alert" id="gcErr" role="alert" hidden>شماره موبایلت رو کامل و درست بنویس عزیزم؛ باید با ۰۹ شروع بشه و ۱۱ رقم باشه 🌿</div>
+        <div class="gc-result" id="gcResult" hidden>
+          <p style="margin:0;font-weight:900">🎉 کد مخصوص تو ساخته شد</p>
+          <p class="gc-code" id="gcCode" dir="ltr"></p>
+          <p class="small" style="margin:0;line-height:1.95">کدت خودکار توی کادر کدِ بالا هم نوشته شد؛ فقط دکمه‌ی «باز کردن فرم آنالیز» رو بزن 😍</p>
+          <div class="eitaa-btns" style="justify-content:center">
+            <button type="button" class="eitaa-copy" id="gcCopy">📋 کپی کد</button>
+            <a class="btn btn-primary eitaa-link" href="https://eitaa.com/Lonina" target="_blank" rel="noopener" style="min-height:50px">💬 باز کردن ایتا و دریافت کد</a>
+          </div>
+        </div>
+      </div>
     </div>
    <div id="analyzeGate" hidden>
     <div class="wsteps" id="wsteps" aria-label="قدم‌های مسیر آنالیز">
@@ -1048,7 +1038,7 @@
 
 <footer class="site">
   <div class="wrap">
-    <p style="margin:0;font-weight:900">🌿 مرکز تخصصی آنالیز پوست و مو لدورا</p>
+    <p style="margin:0;font-weight:900">🌿 آنالیز شو — آنالیز هوشمند پوست و مو لدورا</p>
     <p class="dim small" style="margin:6px 0 0;line-height:2">بخشی از فروشگاه لونینا — <a href="https://lonina.ir" target="_blank" rel="noopener">lonina.ir</a> · اینستاگرام: <a href="https://www.instagram.com/pinkldora" target="_blank" rel="noopener"><bdi>@pinkldora</bdi></a> · ایتا: <a class="eitaa-link" href="https://eitaa.com/Lonina" target="_blank" rel="noopener">eitaa.com/Lonina</a><br />محصولات اصل L'DORA با قیمت رسمی PMLM · پرداخت فقط کارت‌به‌کارت مستقیم · از اعتماد شما سپاسگزاریم</p>
   </div>
 </footer>
@@ -1458,7 +1448,7 @@ if(codeFormEl) codeFormEl.addEventListener("submit", e=>{
   e.preventDefault();
   const inp=$("#codeInput"), err=$("#codeErr");
   const v=normCode(inp ? inp.value : "");
-  const ok = v.length>0 && CONSULTANT_CODES.some(c=> normCode(c)===v);
+  const ok = v.length>0 && (CONSULTANT_CODES.some(c=> normCode(c)===v) || (generatedCode && normCode(generatedCode)===v));
   if(!ok){
     if(err) err.hidden=false;
     const cg=$("#codeGate");
@@ -1473,6 +1463,33 @@ if(codeFormEl) codeFormEl.addEventListener("submit", e=>{
   toast("کدت درسته 😍 فرم آنالیزت باز شد");
   startAnalysisPath(pendingMode);
 });
+/* دریافت کد در ایتا: مشتری شماره موبایلش رو می‌زنه، کد مخصوص خودش همون لحظه همین‌جا ساخته می‌شه،
+   توی کادر کد هم خودکار نوشته می‌شه و با همون کد فرم باز می‌شه.
+   به‌محض فعال‌شدن اتصال ایتای فروشگاه، همین کد خودکار هم به ایتای مشتری می‌ره هم توی کانال فروشگاه ثبت می‌شه. */
+let generatedCode="";
+function faToEnDigits(s){ return String(s||"").replace(/[۰-۹]/g, d=>"۰۱۲۳۴۵۶۷۸۹".indexOf(d)).replace(/[٠-٩]/g, d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)); }
+const gcBtn=$("#gcBtn");
+if(gcBtn) gcBtn.addEventListener("click", ()=>{
+  const phEl=$("#gcPhone"), err=$("#gcErr"), res=$("#gcResult");
+  let num=faToEnDigits(phEl ? phEl.value : "").replace(/\D/g,"");
+  if(num.startsWith("98") && num.length===12) num="0"+num.slice(2);
+  if(num.startsWith("9") && num.length===10) num="0"+num;
+  if(!/^09\d{9}$/.test(num)){
+    if(err) err.hidden=false;
+    if(res) res.hidden=true;
+    if(phEl) phEl.focus();
+    return;
+  }
+  if(err) err.hidden=true;
+  generatedCode="LDORA-"+num.slice(-4)+"-"+Math.floor(100+Math.random()*900);
+  const codeEl=$("#gcCode"); if(codeEl) codeEl.textContent=generatedCode;
+  const inp=$("#codeInput"); if(inp) inp.value=generatedCode;
+  const cerr=$("#codeErr"); if(cerr) cerr.hidden=true;
+  if(res){ res.hidden=false; res.classList.remove("unlock-pop"); void res.offsetWidth; res.classList.add("unlock-pop"); res.scrollIntoView({behavior:"smooth",block:"center"}); }
+  toast("کدت ساخته شد 😍 حالا دکمه‌ی «باز کردن فرم آنالیز» رو بزن");
+});
+const gcCopyBtn=$("#gcCopy");
+if(gcCopyBtn) gcCopyBtn.addEventListener("click", ()=>{ if(generatedCode) copyText(generatedCode, "کدت کپی شد ✓"); else toast("اول شماره‌ت رو بزن و کدت رو بساز 🌿"); });
 $("#chooseSkin").addEventListener("click", ()=> startAnalysisPath("skin"));
 $("#chooseHair").addEventListener("click", ()=> startAnalysisPath("hair"));
 const gateSkinBtn=$("#gateSkin"), gateHairBtn=$("#gateHair");
@@ -2212,113 +2229,12 @@ $("#downloadReport").addEventListener("click", ()=>{
 </script>
 <script>
 "use strict";
-/* هیروی تعاملی — زوم سینمایی روی گونه، نمای ماکروی واقعی پوست و مو، پنل شناور شاخص‌ها و پارالاکس */
+/* دکمه‌های هیرو: انتخاب مسیر آنالیز (پوست / مو) و رفتن به بخش آنالیز و قفل کد */
 (function(){
-  var stage=document.getElementById("heroStage");
-  if(!stage) return;
-  var media=document.getElementById("stageMedia"),
-      mSkin=document.getElementById("macroSkin"),
-      mHair=document.getElementById("macroHair"),
-      panel=document.getElementById("xPanel"),
-      kicker=document.getElementById("xpKicker"),
-      title=document.getElementById("xpTitle"),
-      sub=document.getElementById("xpSub"),
-      list=document.getElementById("xpList"),
-      cta=document.getElementById("xpCta"),
-      back=document.getElementById("xpBack");
-  var tabs={base:document.getElementById("tabBase"),skin:document.getElementById("tabSkin"),hair:document.getElementById("tabHair")};
-  var DATA={
-    skin:{
-      kicker:"نمای ماکرو · بافت واقعی پوست گونه",
-      title:"تحلیل پوست",
-      sub:"این بافت واقعی پوسته؛ همون چیزی که آینه نشونت نمی‌ده ولی آنالیز می‌بینه. این شاخص‌ها روی عکس خودت سنجیده می‌شن:",
-      cta:"شروع آنالیز پوست",
-      rows:[
-        ["🧬","بافت پوست","ناهمواری و زبری سطح پوست"],
-        ["🔬","ظاهر منافذ","باز یا بسته بودن منفذها"],
-        ["💧","رطوبت","کم‌آبی یا تعادل رطوبت سطحی"],
-        ["〰️","خطوط ریز","چین‌های سطحی و شروع چروک"],
-        ["🌸","نگرانی‌های پوستی","لک، جوش، قرمزی و حساسیت"]
-      ]
-    },
-    hair:{
-      kicker:"نمای ماکرو · تارهای واقعی مو",
-      title:"تحلیل مو",
-      sub:"مدل ما محجبه‌ست و موهاش دیده نمی‌شه؛ برای همین نمای مو یه عکس ماکروی جدا از تارهای واقعی موئه. این شاخص‌ها روی عکس مو و پوست سر خودت سنجیده می‌شن:",
-      cta:"شروع آنالیز مو",
-      rows:[
-        ["💇‍♀️","بافت مو","صافی، وزی و موج ساقه"],
-        ["🌾","تراکم مو","پرپشتی و فاصله‌ی تارها"],
-        ["☀️","خشکی","کم‌آبی و شکنندگی ساقه"],
-        ["✨","وضعیت کلی مو","درخشش، نرمی و آسیب ساقه"],
-        ["🔬","نگرانی‌های پوست سر","شوره، چربی و نشانه‌های ریزش"]
-      ]
-    }
-  };
-  var view="base", timers=[];
-  var reduce=window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  function later(fn,ms){ timers.push(setTimeout(fn,ms)); }
-  function clearTimers(){ for(var i=0;i<timers.length;i++) clearTimeout(timers[i]); timers=[]; }
-  function setTabs(v){ for(var k in tabs){ if(tabs[k]) tabs[k].setAttribute("aria-selected", k===v ? "true" : "false"); } }
-  function segs(){ var h='<span class="xp-segs" aria-hidden="true">'; for(var i=0;i<5;i++) h+="<i></i>"; return h+"</span>"; }
-  function fillPanel(m){
-    var d=DATA[m];
-    kicker.textContent=d.kicker; title.textContent=d.title; sub.textContent=d.sub; cta.textContent=d.cta;
-    list.innerHTML=d.rows.map(function(r){
-      return '<li class="xp-row"><span class="xp-ico" aria-hidden="true">'+r[0]+'</span><span class="xp-name">'+r[1]+'<span class="xp-desc">'+r[2]+"</span></span>"+segs()+"</li>";
-    }).join("");
-  }
-  function showPanel(){ panel.hidden=false; panel.classList.remove("in"); void panel.offsetWidth; panel.classList.add("in"); }
-  function openView(m){
-    clearTimers(); view=m; setTabs(m);
-    stage.setAttribute("data-view", m);
-    mSkin.classList.remove("show"); mHair.classList.remove("show");
-    stage.classList.remove("zoom-skin","zoom-hair");
-    if(m==="base"){
-      stage.classList.remove("in-macro");
-      panel.classList.remove("in"); panel.hidden=true;
-      return;
-    }
-    fillPanel(m);
-    stage.classList.add("in-macro");
-    if(m==="skin"){
-      stage.classList.add("zoom-skin");
-      later(function(){ mSkin.classList.add("show"); showPanel(); }, reduce ? 0 : 950);
-    }else{
-      stage.classList.add("zoom-hair");
-      later(function(){ mHair.classList.add("show"); showPanel(); }, reduce ? 0 : 380);
-    }
-  }
-  function bringStage(){
-    var r=stage.getBoundingClientRect();
-    if(r.top<0 || r.bottom>window.innerHeight) stage.scrollIntoView({behavior: reduce ? "auto" : "smooth", block:"center"});
-  }
-  document.getElementById("hsFace").addEventListener("click", function(){ openView("skin"); });
-  document.getElementById("hsHair").addEventListener("click", function(){ openView("hair"); });
-  tabs.base.addEventListener("click", function(){ openView("base"); });
-  tabs.skin.addEventListener("click", function(){ openView("skin"); });
-  tabs.hair.addEventListener("click", function(){ openView("hair"); });
-  back.addEventListener("click", function(){ openView("base"); });
-  document.getElementById("ctaSkin").addEventListener("click", function(){ openView("skin"); bringStage(); });
-  document.getElementById("ctaHair").addEventListener("click", function(){ openView("hair"); bringStage(); });
-  cta.addEventListener("click", function(){
-    var m=view;
-    openView("base");
-    if(typeof startAnalysisPath==="function") startAnalysisPath(m);
-  });
-  document.addEventListener("keydown", function(e){ if(e.key==="Escape" && view!=="base") openView("base"); });
-  /* پارالاکس ملایم با حرکت موس — فقط دسکتاپ و بدون کاهش حرکت */
-  var fine=window.matchMedia && window.matchMedia("(pointer: fine)").matches;
-  var hero=stage.closest(".hero");
-  if(fine && !reduce && hero){
-    hero.addEventListener("mousemove", function(e){
-      var r=stage.getBoundingClientRect();
-      var x=(e.clientX-(r.left+r.width/2))/Math.max(r.width,1), y=(e.clientY-(r.top+r.height/2))/Math.max(r.height,1);
-      x=Math.max(-.6,Math.min(.6,x)); y=Math.max(-.6,Math.min(.6,y));
-      media.style.transform="translate3d("+(x*-9)+"px,"+(y*-7)+"px,0) scale(1.045)";
-    });
-    hero.addEventListener("mouseleave", function(){ media.style.transform=""; });
-  }
+  function go(m){ if(typeof startAnalysisPath==="function") startAnalysisPath(m); }
+  var s=document.getElementById("ctaSkin"), h=document.getElementById("ctaHair");
+  if(s) s.addEventListener("click", function(){ go("skin"); });
+  if(h) h.addEventListener("click", function(){ go("hair"); });
 })();
 </script>
 </body>
