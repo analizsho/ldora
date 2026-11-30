@@ -179,6 +179,35 @@
   .result pre{white-space:pre-wrap;font-family:inherit;background:var(--surface-alt);border:1px solid var(--border);border-radius:12px;padding:14px;font-size:.9rem;line-height:1.95;max-height:320px;overflow:auto}
   .note{background:var(--gold-soft);border:1px solid var(--border);border-radius:14px;padding:13px 16px;font-size:.92rem;line-height:2;margin-top:14px}
 
+  /* دو حالت تحلیل: متنی / صوتی */
+  .rep-modes{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px;background:var(--surface-alt);border:1px solid var(--border);border-radius:14px;padding:6px}
+  .rep-mode{border:0;background:transparent;border-radius:10px;padding:11px 8px;font-weight:900;font-size:.97rem;color:var(--dim);min-height:50px;transition:.15s}
+  .rep-mode[aria-selected="true"]{background:var(--accent);color:#fff;box-shadow:var(--shadow)}
+  .voice-box{margin-top:14px;background:linear-gradient(160deg,var(--accent-soft),var(--surface));border:1.5px solid var(--accent);border-radius:18px;padding:18px;animation:popIn .45s cubic-bezier(.22,.8,.3,1) both}
+  .voice-box h4{margin:0;font-weight:900;font-size:1.06rem}
+  .voice-box p{margin:6px 0 0;font-size:.9rem;line-height:1.95}
+  .vplayer{display:flex;align-items:center;gap:10px;margin-top:14px;flex-wrap:wrap}
+  .vplay{width:62px;height:62px;min-height:62px;border-radius:50%;border:0;background:var(--accent);color:#fff;font-size:1.45rem;display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow);flex-shrink:0;padding:0}
+  .vplay:active{transform:scale(.94)}
+  .vplay:disabled{opacity:.45}
+  .vstop{background:var(--surface);border:1.5px solid var(--border-strong);color:var(--text);border-radius:12px;padding:10px 16px;font-weight:800;min-height:48px}
+  .vstop:disabled{opacity:.45}
+  .vrate{display:inline-flex;align-items:center;gap:6px;font-weight:800;font-size:.85rem}
+  .vrate select{width:auto;min-height:48px;padding:8px 10px}
+  .vprog{flex:1;min-width:150px}
+  .vprog .bar{height:9px;border-radius:999px;background:var(--surface);border:1px solid var(--border);overflow:hidden}
+  .vprog .fill{height:100%;background:var(--gold);border-radius:999px;transition:width .4s}
+  .vmeta{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:5px}
+  .vstatus{font-size:.84rem;font-weight:800;color:var(--accent-dark)}
+  .veq{display:inline-flex;gap:3px;align-items:flex-end;height:16px;flex-shrink:0}
+  .veq i{width:4px;height:5px;background:var(--accent);border-radius:2px}
+  .voice-box.playing .veq i{animation:veqA .85s ease-in-out infinite}
+  .voice-box.playing .veq i:nth-child(2){animation-delay:.18s}
+  .voice-box.playing .veq i:nth-child(3){animation-delay:.36s}
+  .voice-box.playing .veq i:nth-child(4){animation-delay:.54s}
+  @keyframes veqA{0%,100%{height:5px}50%{height:16px}}
+  @media (prefers-reduced-motion: reduce){ .voice-box.playing .veq i{animation:none} .voice-box{animation:none} }
+
   /* گزارش تحلیل */
   .rep-sec{margin-top:20px}
   .rep-sec>h4{font-weight:900;font-size:1.03rem;margin:0 0 8px;color:var(--accent)}
@@ -344,6 +373,10 @@
   .bank-card::after{content:"";position:absolute;width:240px;height:240px;border-radius:50%;background:rgba(205,178,110,.16);top:-100px;inset-inline-end:-70px}
   .bank-chip{width:46px;height:34px;border-radius:7px;background:linear-gradient(135deg,#E9DA9C,#CDB26E);margin-top:16px}
   .bank-num{margin-top:15px;text-align:center;font-size:1.35rem;font-weight:900;letter-spacing:.12em;line-height:1.6}
+  .bank-card-photo{margin:22px auto 0;max-width:640px;text-align:center}
+  .bank-card-photo .trust-line{margin:0 0 12px;font-size:1.28rem;font-weight:900;color:var(--accent)}
+  .bank-card-photo img{width:100%;height:auto;display:block;border-radius:22px;box-shadow:var(--shadow-lg);border:1px solid var(--border)}
+  .bank-card-photo .copy-card-btn{background:var(--accent);color:#fff;box-shadow:var(--shadow)}
   .thanks{text-align:center;font-weight:900;color:var(--accent);font-size:1.05rem;margin-top:14px}
   .order-out{margin-top:14px}
   details.faq{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:15px 17px;margin-top:9px;box-shadow:var(--shadow)}
@@ -557,6 +590,52 @@
   .status-bar i{display:block;height:100%;background:var(--accent);border-radius:999px;transition:width 1.1s cubic-bezier(.22,.8,.3,1)}
   .status-bar i.low{background:var(--gold)}
   .status-bar i.out{background:var(--danger)}
+  /* ===== امکانات تازه باشگاه: پرونده، چک‌این، سازگاری، امتیاز ===== */
+  .club-sec-t{font-weight:900;font-size:1.08rem;margin:22px 0 4px;position:relative}
+  .club-sec-t small{display:block;font-weight:600;font-size:.83rem;color:var(--dim);line-height:1.9;margin-top:2px}
+  .feats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px;position:relative}
+  @media (max-width:900px){ .feats{grid-template-columns:repeat(2,1fr)} }
+  @media (max-width:480px){ .feats{grid-template-columns:1fr} }
+  .feat{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:15px 14px;box-shadow:var(--shadow)}
+  .feat .fi{font-size:1.55rem;line-height:1.2}
+  .feat h4{margin:6px 0 0;font-size:.95rem;font-weight:900}
+  .feat p{margin:4px 0 0;font-size:.8rem;color:var(--dim);line-height:1.85}
+  .feat .ftag{display:inline-block;margin-top:8px;background:var(--accent-soft);color:var(--accent-dark);font-size:.7rem;font-weight:900;border-radius:999px;padding:2px 10px}
+  .feat.goldf{border-color:var(--gold);background:linear-gradient(180deg,var(--gold-soft),var(--surface) 55%)}
+  .journey{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:14px;position:relative}
+  @media (max-width:760px){ .journey{grid-template-columns:1fr;gap:8px} }
+  .jstep{position:relative;background:var(--surface);border:1px solid var(--border);padding:14px 13px 12px;text-align:center}
+  .jstep:first-child{border-radius:0 14px 14px 0}
+  .jstep:last-child{border-radius:14px 0 0 14px}
+  @media (max-width:760px){ .jstep{border-radius:14px!important;text-align:right;display:flex;gap:11px;align-items:flex-start} }
+  .jstep .jd{display:inline-flex;width:38px;height:38px;border-radius:50%;background:var(--accent);color:#fff;font-weight:900;font-size:.8rem;align-items:center;justify-content:center;flex-shrink:0;line-height:1.3}
+  .jstep.done .jd{background:var(--gold);color:#2A2110}
+  .jstep b{display:block;font-size:.9rem;margin-top:7px}
+  @media (max-width:760px){ .jstep b{margin-top:2px} }
+  .jstep span{display:block;font-size:.76rem;color:var(--dim);line-height:1.8;margin-top:2px}
+  .jbar{height:8px;border-radius:999px;background:var(--surface-alt);border:1px solid var(--border);overflow:hidden;margin-top:12px;position:relative}
+  .jbar i{display:block;height:100%;width:8%;background:linear-gradient(90deg,var(--accent),var(--gold));border-radius:999px}
+  .vs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px;position:relative}
+  @media (max-width:640px){ .vs{grid-template-columns:1fr} }
+  .vs .col{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:16px;box-shadow:var(--shadow)}
+  .vs .col.clubc{border:1.5px solid var(--gold);background:linear-gradient(180deg,var(--gold-soft),var(--surface) 40%)}
+  .vs h4{margin:0;font-size:.98rem;font-weight:900}
+  .vs ul{margin:8px 0 0;padding:0;list-style:none;font-size:.85rem;line-height:1.7}
+  .vs li{padding:5px 0;border-bottom:1px dashed var(--border)}
+  .vs li:last-child{border-bottom:0}
+  .daily-check{margin:8px 0 0;padding:0;list-style:none;font-size:.85rem;line-height:1.7}
+  .daily-check li{display:flex;gap:9px;padding:6px 0;border-bottom:1px dashed var(--border);align-items:flex-start}
+  .daily-check li:last-child{border-bottom:0}
+  .daily-check .tick{flex-shrink:0;width:22px;height:22px;border-radius:7px;background:var(--accent-soft);color:var(--accent-dark);display:inline-flex;align-items:center;justify-content:center;font-weight:900;font-size:.78rem;margin-top:2px}
+  .daily-check .when{margin-inline-start:auto;font-size:.72rem;font-weight:800;color:var(--gold-dark);white-space:nowrap;padding-top:3px}
+  .points{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px;position:relative}
+  @media (max-width:760px){ .points{grid-template-columns:repeat(2,1fr)} }
+  .point{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:13px 12px;text-align:center;box-shadow:var(--shadow)}
+  .point b{display:block;font-size:1.25rem;font-weight:900;color:var(--accent)}
+  .point span{display:block;font-size:.78rem;color:var(--dim);line-height:1.8;margin-top:2px}
+  .guarantee{margin-top:14px;background:var(--accent-soft);border:1.5px dashed var(--accent);border-radius:16px;padding:14px 17px;font-size:.9rem;line-height:2;position:relative}
+  .plan .anchor{font-size:.8rem;font-weight:800;color:var(--accent-dark);background:var(--accent-soft);border-radius:10px;padding:5px 11px;line-height:1.8}
+  .plan.hot .anchor{background:#fff}
   /* ===== هیروی تعاملی: زوم سینمایی روی گونه + نمای ماکروی واقعی پوست و مو + پنل شناور شاخص‌ها ===== */
   .stage-media{position:absolute;inset:0;will-change:transform;transition:transform .35s ease-out}
   .stage-media img{position:absolute;inset:0}
@@ -770,13 +849,40 @@
 
       <div class="alert" id="formErr" role="alert" hidden></div>
       <button type="submit" class="btn btn-primary" style="width:100%;margin-top:16px;font-size:1.1rem">ساخت گزارش آنالیز و روتین شخصی ✨</button>
-      <p class="small dim" style="text-align:center;margin-top:8px">با زدن این دکمه، جواب‌هات همین‌جا تحلیل می‌شه: وضعیت پوست یا موهات، علت‌های محتمل مشکلت و روتین کامل صبح تا شبت رو می‌گیری و محصول‌های مناسب هم پیشنهاد داده می‌شه.</p>
+      <p class="small dim" style="text-align:center;margin-top:8px">با زدن این دکمه، جواب‌هات همین‌جا تحلیل می‌شه: وضعیت پوست یا موهات، علت‌های محتمل مشکلت و روتین کامل صبح تا شبت رو می‌گیری و محصول‌های مناسب هم پیشنهاد داده می‌شه. گزارشت دو حالته: هم می‌تونی بخونیش، هم با دکمه «تحلیل با صدا» بهش گوش بدی 🎧</p>
      </div>
     </form>
 
     <div class="result" id="result" hidden>
       <h3>🌿 گزارش آنالیزت آماده شد</h3>
       <p class="dim small" style="margin:6px 0 0">این گزارش از ترکیب سه منبع ساخته شده: جواب‌های فرمت، یافته‌های عکس و دستگاهی که انتخاب کردی، و سبک زندگیت — برای همین شبیه گزارش هیچ‌کس دیگه‌ای نیست. عددهای خام صفحه دستگاهت هم بعد از بررسی عکس‌هایی که بارگذاری کردی، عیناً به همین گزارش اضافه می‌شن.</p>
+      <div class="rep-modes" role="tablist" aria-label="تحلیل رو چطور می‌خوای بگیری؟">
+        <button type="button" class="rep-mode" id="modeText" role="tab" aria-selected="true">📖 تحلیل با متن</button>
+        <button type="button" class="rep-mode" id="modeVoice" role="tab" aria-selected="false">🎧 تحلیل با صدا و ویس</button>
+      </div>
+      <div class="voice-box" id="voiceBox" hidden>
+        <h4>🎧 تحلیل صوتی گزارشت</h4>
+        <p>حوصله خوندن نداری؟ دکمه پخش رو بزن؛ کل گزارشت — وضعیتت، علت‌های مشکلت و روتین کامل صبح تا شبت — با صدا برات خونده می‌شه. پخشش کاملاً رایگانه و با صدای خود دستگاهت انجام می‌شه. متن گزارش هم پایین‌تر هست؛ اگه خواستی موقع گوش‌دادن همراهش بخونی.</p>
+        <div class="vplayer">
+          <button type="button" class="vplay" id="vPlay" aria-label="پخش تحلیل صوتی">▶</button>
+          <button type="button" class="vstop" id="vStop">⏹ از اول</button>
+          <label class="vrate">سرعت خوندن
+            <select id="vRate">
+              <option value="0.9">آروم</option>
+              <option value="1" selected>معمولی</option>
+              <option value="1.2">تندتر</option>
+            </select>
+          </label>
+          <div class="vprog">
+            <div class="bar"><div class="fill" id="vFill" style="width:0%"></div></div>
+            <div class="vmeta">
+              <span class="vstatus" id="vStatus">آماده پخشه 🎧</span>
+              <span class="veq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+            </div>
+          </div>
+        </div>
+        <p class="small dim" id="vNote">💡 اگه صدا یه‌کم لهجه داشت، یعنی روی دستگاهت صدای فارسی نصب نیست؛ از تنظیمات گوشی، بخش «متن به گفتار»، می‌تونی زبان فارسی رو به صداهای دستگاهت اضافه کنی.</p>
+      </div>
       <div id="report"></div>
       <h3 style="margin-top:22px">🛍 یا خرید تکی محصول‌های روتینت</h3>
       <p class="small dim" style="margin:4px 0 0">اگه پک نخواستی، هرکدوم از محصول‌های روتینت رو جدا هم می‌تونی بخری — و اگه هیچ‌کدوم رو هم نخواستی، گزارش و روتینت مال خودته و پیشت می‌مونه 🌿 قبل از خرید هم می‌تونی از چت سایت (دکمه پایین صفحه) مشورت بگیری.</p>
@@ -885,7 +991,7 @@
       <div class="club-hero">
         <h3>💛 باشگاه زیبایی لدورا — تنها نمی‌مونی</h3>
         <p>روتین وقتی جواب می‌ده که یکی کنارت باشه: سؤالت رو جواب بده، عکست رو چک کنه و سر وقت یادت بندازه. باشگاه دقیقاً همینه؛ یه همراه تخصصی برای کل مسیر پوست و موهات 🌿</p>
-        <div class="club-perks"><span>💬 جواب سؤال‌های روتینت</span><span>📸 چک عکس پیشرفت روز ۲۸</span><span>🔬 آنالیز مجدد روز ۹۰</span><span>⏰ یادآوری و تنظیم روتین</span></div>
+        <div class="club-perks"><span>🗂 پرونده دیجیتال پوست و مو</span><span>📸 چک‌این هفتگی + چک عکس روز ۲۸</span><span>🔬 آنالیز مجدد روز ۹۰</span><span>⚠️ چک سازگاری دارو و درمان</span><span>⏰ یادآوری و تنظیم روتین</span><span>🏅 امتیاز وفاداری</span></div>
       </div>
       <div class="trial" aria-label="خط زمانی همراهی">
         <div class="tday free"><span class="td-tag">رایگان 🎁</span><span class="td-ico" aria-hidden="true">🎁</span><b>روز ۱ تا ۳</b><span>همراهی رایگان: سؤال، چک روتین و راهنمایی</span></div>
@@ -893,7 +999,69 @@
         <div class="tday lock"><span class="td-tag">با اشتراک 💛</span><span class="td-ico" aria-hidden="true">🔒</span><b>روز ۴ به بعد</b><span>ادامه‌ی همراهی فقط با اشتراک باشگاه</span></div>
         <div class="tday lock"><span class="td-tag">با اشتراک 💛</span><span class="td-ico" aria-hidden="true">🏆</span><b>روز ۲۸ و ۹۰</b><span>مقایسه‌ی پیشرفت و آنالیز مجدد — داخل اشتراک</span></div>
       </div>
+
+      <h3 class="club-sec-t">داخل باشگاه دقیقاً چی داری؟ 🗂<small>از نگاه یه متخصص پوست: نتیجه وقتی میاد که روتین زیر نظر باشه، نه فقط شروع بشه. از نگاه یه مشتری: هر هفته بدونی کجای مسیری و قدم بعدی چیه.</small></h3>
+      <div class="feats">
+        <article class="feat"><span class="fi" aria-hidden="true">🗂</span><h4>پرونده دیجیتال پوست و مو</h4><p>همه آنالیزها، عکس‌ها و امتیازهای روز اول، ۲۸ و ۹۰ توی یه تایم‌لاین مرتب؛ روندت رو هر وقت خواستی یه‌جا می‌بینی، نه پراکنده توی چت‌ها.</p><span class="ftag">قلب باشگاه 💛</span></article>
+        <article class="feat"><span class="fi" aria-hidden="true">📸</span><h4>چک‌این هفتگی ۳۰ ثانیه‌ای</h4><p>هر هفته فقط یه عکس سریع + سه سؤال کوتاه. اگه روتینت داشت از مسیر خارج می‌شد یا پوستت واکنش نشون داد، همون هفته می‌فهمیم و اصلاحش می‌کنیم.</p><span class="ftag">هشدار زودهنگام</span></article>
+        <article class="feat goldf"><span class="fi" aria-hidden="true">⚠️</span><h4>چک سازگاری قبل از هر تغییر</h4><p>دارو یا مکمل تازه شروع کردی؟ بارداری یا شیردهی؟ رنگ مو، لیزر، فیلر یا رتینوئید تو راهه؟ قبلش بهم بگو تا روتینت رو باهاش هماهنگ کنم و محصول ناسازگار بهت پیشنهاد ندم.</p><span class="ftag">ایمنی اول 🌿</span></article>
+        <article class="feat"><span class="fi" aria-hidden="true">⏰</span><h4>یادآوری‌های هوشمند</h4><p>تمدید ضدآفتاب هر ۲ تا ۳ ساعت، نزدیک‌شدن اتمام محصول‌هات، نوبت چک روز ۲۸ و آنالیز روز ۹۰؛ هیچ قدم مهمی از دستت در نمی‌ره.</p><span class="ftag">بدون فراموشی</span></article>
+        <article class="feat"><span class="fi" aria-hidden="true">🎓</span><h4>آموزش اختصاصی مشکل خودت</h4><p>هر هفته یه آموزش کوتاه و کاربردی دقیقاً درباره مسئله خودت؛ مثلاً «لک بعد از تابستون»، «شوره فصلی» یا «موخوره بعد از دکلره» — نه محتوای عمومی و تکراری.</p><span class="ftag">فقط برای اعضا</span></article>
+        <article class="feat"><span class="fi" aria-hidden="true">🏅</span><h4>امتیاز وفاداری</h4><p>با هر چک‌این سر وقت، پیگیری روز ۲۸ و ۹۰ و هر خرید، امتیاز می‌گیری؛ امتیازها می‌شن جلسه مشاوره رایگان یا تخفیف اشتراک بعدیت.</p><span class="ftag">پاداش پیگیری 🎁</span></article>
+        <article class="feat"><span class="fi" aria-hidden="true">📄</span><h4>گزارش پیشرفت قابل ذخیره</h4><p>در پایان هر دوره، یه گزارش جمع‌بندی از روند امتیازها و تغییرهات می‌گیری؛ دانلودش کن، نگهش دار یا برای هرکی خواستی بفرست.</p><span class="ftag">در پلن سه‌ماهه و سالانه</span></article>
+        <article class="feat"><span class="fi" aria-hidden="true">👨‍👩‍👧</span><h4>پروفایل خانواده</h4><p>برای همسرت یا یکی از اعضای خانواده هم پروفایل جدا با تخفیف ویژه اعضا بساز؛ پرونده و روتین هرکس کاملاً مال خودشه و قاطی نمی‌شه.</p><span class="ftag">در پلن سالانه</span></article>
+      </div>
+
+      <h3 class="club-sec-t">مسیر ۹۰ روزه‌ت توی باشگاه 🗺<small>یه چرخه کامل نوسازی پوست حدود ۲۸ روزه و دیدن تغییر واقعی مو و پوست، یه دوره ۹۰ روزه می‌خواد؛ باشگاه دقیقاً روی همین نقشه جلو می‌ره:</small></h3>
+      <div class="journey" aria-label="مسیر ۹۰ روزه باشگاه">
+        <div class="jstep done"><span class="jd">روز ۱</span><div><b>ساخت پرونده</b><span>عکس و امتیاز پایه‌ت ثبت می‌شه و هدفت برای این دوره مشخص می‌شه</span></div></div>
+        <div class="jstep"><span class="jd">هفتگی</span><div><b>چک‌این + چک‌لیست</b><span>هر هفته چک‌این ۳۰ ثانیه‌ای؛ هر روز چک‌لیست ساده صبح و شب</span></div></div>
+        <div class="jstep"><span class="jd">روز ۲۸</span><div><b>مقایسه و تنظیم</b><span>عکس و امتیازت با روز اول مقایسه می‌شه و روتینت اگه لازم بود اصلاح می‌شه</span></div></div>
+        <div class="jstep"><span class="jd">روز ۹۰</span><div><b>آنالیز مجدد + فصل بعد</b><span>آنالیز کامل با دستگاه، گزارش پیشرفت و برنامه دوره بعد (مثلاً تغییر فصل)</span></div></div>
+      </div>
+      <div class="jbar" aria-hidden="true"><i></i></div>
+      <p class="small dim" style="margin:6px 0 0">نوار بالا نشون می‌ده الان کجای مسیری؛ با هر چک‌این و پیگیری، پرونده‌ت کامل‌تر و این مسیر جلوتر می‌ره 🌿</p>
+
+      <div class="vs">
+        <div class="col">
+          <h4>🎁 همیشه رایگان — بدون اشتراک</h4>
+          <ul>
+            <li>آنالیز اول + گزارش کامل با امتیاز و علت‌یابی</li>
+            <li>روتین کامل صبح تا شب مخصوص خودت</li>
+            <li>۳ روز همراهی و جواب سؤال‌های شروع روتین</li>
+            <li>خرید آزاد از فروشگاه، بدون هیچ اجباری</li>
+          </ul>
+          <h4 style="margin-top:14px">📋 نمونه چک‌لیست روزانه اعضا</h4>
+          <ul class="daily-check">
+            <li><span class="tick">✓</span><span>شوینده ملایم + تونر</span><span class="when">صبح</span></li>
+            <li><span class="tick">✓</span><span>سرم و مرطوب‌کننده روتینت</span><span class="when">صبح و شب</span></li>
+            <li><span class="tick">✓</span><span>ضدآفتاب + تمدیدش</span><span class="when">هر ۲–۳ ساعت</span></li>
+            <li><span class="tick">✓</span><span>درمان اصلی (ضدلک / ضدریزش)</span><span class="when">شب</span></li>
+          </ul>
+        </div>
+        <div class="col clubc">
+          <h4>💛 با اشتراک باشگاه اضافه می‌شه</h4>
+          <ul>
+            <li>پرونده دیجیتال + تایم‌لاین امتیازهای روز ۱، ۲۸ و ۹۰</li>
+            <li>چک‌این هفتگی و هشدار زودهنگام انحراف از روتین</li>
+            <li>چک سازگاری دارو، درمان‌های کلینیکی و تغییرات مهم</li>
+            <li>یادآوری ضدآفتاب، اتمام محصول و نوبت‌های پیگیری</li>
+            <li>امتیاز وفاداری، آموزش اختصاصی و اولویت پاسخ‌گویی</li>
+          </ul>
+          <h4 style="margin-top:14px">🏅 امتیاز وفاداری چطور جمع می‌شه؟</h4>
+          <div class="points" style="grid-template-columns:repeat(2,1fr);margin-top:8px">
+            <div class="point"><b>+۱۰</b><span>هر چک‌این هفتگی سر وقت</span></div>
+            <div class="point"><b>+۳۰</b><span>چک عکس روز ۲۸</span></div>
+            <div class="point"><b>+۵۰</b><span>آنالیز مجدد روز ۹۰</span></div>
+            <div class="point"><b>+۴۰</b><span>هر خرید کامل روتینت</span></div>
+          </div>
+          <p class="small" style="margin:8px 0 0;line-height:1.95">🎁 <b>۱۰۰ امتیاز</b> = یه جلسه مشاوره رایگان · <b>۲۰۰ امتیاز</b> = ۱۰٪ تخفیف اشتراک بعدیت. امتیازت توی پرونده‌ت ثبت می‌شه و با تمدید اشتراک نمی‌سوزه.</p>
+        </div>
+      </div>
+
+      <h3 class="club-sec-t">پلنت رو انتخاب کن 💛<small>راهنمای صادقانه: اگه فقط می‌خوای یه ماه روتینت زیر نظر باشه، ماهانه کافیه؛ اگه هدفت دیدن تغییر واقعیه، دوره کامل ۹۰ روزه‌ست که پوست و مو فرصت نشون‌دادن نتیجه رو پیدا می‌کنن.</small></h3>
       <div class="plans" id="planGrid"></div>
+      <div class="guarantee">💛 <b>ضمانت خیال راحت:</b> توی ۷ روز اول اشتراکت، اگه حس کردی باشگاه به کارت نمیاد، فقط یه پیام بده؛ اشتراکت بدون سؤال اضافه لغو می‌شه و مبلغ روزهای استفاده‌نشده برمی‌گرده. ریسکش با منه، نه با تو 🌿</div>
       <p class="club-note">🌿 بدون تمدید خودکار و بدون قفل‌کردن پولت: هر دوره رو خودت انتخاب می‌کنی، درخواستت رو می‌فرستی و بعد از تأیید رسید، اشتراکت از همون روز فعال می‌شه. گزارش و روتینت هم همیشه مال خودته، چه اشتراک داشته باشی چه نه 💛</p>
       <div class="status-box">
         <b>⏳ وضعیت همراهی من رو نشونم بده</b>
@@ -954,21 +1122,9 @@
       <div class="step"><i>۴</i><span>اگه پک کامل برداشتی و قسطی خواستی: ۴۰٪ الان، ۳۰٪ روز ۳۰ و ۳۰٪ روز ۶۰، بدون سود و جریمه. رسید هر قسط رو هم از همین‌جا یا از چت سایت بفرست؛ قسط بعدی عقب بیفته، فقط ارسال بعدی عقب می‌فته.</span></div>
     </div>
 
-    <figure class="bank-card" aria-label="کارت پرداخت فروشگاه لدورا">
-      <div style="display:flex;justify-content:space-between;align-items:flex-start;position:relative;z-index:1">
-        <div>
-          <p style="margin:0;font-size:.75rem;font-weight:700;opacity:.85">کارت پرداخت فروشگاه لدورا</p>
-          <p style="margin:2px 0 0;font-size:.8rem;opacity:.75">کارت‌به‌کارت · شبکه شتاب</p>
-        </div>
-        <span style="font-size:1.5rem" aria-hidden="true">🌿</span>
-      </div>
-      <div class="bank-chip" aria-hidden="true"></div>
-      <p class="bank-num" dir="ltr" style="position:relative;z-index:1" id="cardNum">•••• •••• •••• ••••</p>
-      <p style="margin:10px 0 0;font-size:.85rem;opacity:.9;position:relative;z-index:1" id="cardNote">به نام: <b id="cardHolder">فروشگاه لونینا</b></p>
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px;position:relative;z-index:1">
-        <span style="font-size:.8rem;opacity:.85">فروشگاه لونینا</span>
-        <span style="font-size:.8rem;font-weight:800" dir="ltr">L'DORA · LONINA</span>
-      </div>
+    <figure class="bank-card-photo">
+      <figcaption class="trust-line">مرسی از اعتمادت 🩷</figcaption>
+      <img src="assets/payment-card.jpg" alt="کارت پرداخت فروشگاه لدورا — کارت‌به‌کارت شبکه شتاب، شماره کارت ۶۲۲۱ ۰۶۱۲ ۱۵۵۲ ۰۹۷۶، به نام مریم کاظمی سهلوانی" width="1080" height="720" loading="lazy" />
       <button type="button" class="copy-card-btn" id="copyCard">📋 کپی شماره کارت</button>
     </figure>
     <p class="thanks">از اعتماد شما سپاسگزاریم 🌿</p>
@@ -1061,6 +1217,10 @@
       <details class="faq"><summary>نتیجه روتین کی معلوم می‌شه؟</summary><p>صادقانه: روزهای اول بیشتر حس و رطوبت بهتر می‌شه. اولین مقایسه واقعی روز ۲۸ه، چون یه چرخه کامل نوسازی پوست حدود ۲۸ روز طول می‌کشه؛ جمع‌بندی اصلی هم روز ۹۰ه. نتیجه برای هرکس فرق می‌کنه و هیچ‌کس نباید بهت تاریخ قطعی و تضمینی بده.</p></details>
       <details class="faq"><summary>هر چند وقت یک‌بار آنالیز بگیرم؟</summary><p>چک عکس در روز ۲۸ و آنالیز مجدد کامل در روز ۹۰؛ همین دو نقطه برای دیدن تغییر واقعی روتین کافیه.</p></details>
       <details class="faq"><summary>محصولی که می‌خواهم نیست؛ چه کار کنم؟</summary><p>از دکمه «💬 چت با مشاور» پایین همین صفحه بپرسید؛ مشاوره قبل از خرید و موجودی بقیه محصولات لدورا را همان‌جا جواب می‌دهم.</p></details>
+      <details class="faq"><summary>پرونده دیجیتال باشگاه چیه و اگه اشتراکم تموم بشه چی می‌شه؟</summary><p>پرونده دیجیتال یعنی همه آنالیزها، عکس‌ها و امتیازهای روز اول، ۲۸ و ۹۰ تو توی یه تایم‌لاین مرتب نگه داشته می‌شه تا روندت رو یه‌جا ببینی. گزارش‌ها و روتینت همیشه مال خودته و با تموم‌شدن اشتراک پاک نمی‌شن؛ فقط چک‌این‌ها، مقایسه‌ها و همراهی تازه متوقف می‌شن تا وقتی اشتراکت رو تمدید کنی.</p></details>
+      <details class="faq"><summary>چک سازگاری باشگاه یعنی چی؟ برای دارو و بارداری هم هست؟</summary><p>یعنی قبل از هر تغییر مهم — شروع دارو یا مکمل تازه، بارداری یا شیردهی، رنگ و دکلره مو، یا درمان‌هایی مثل لیزر، فیلر و رتینوئید — بهم می‌گی تا روتین و محصول‌های پیشنهادی رو باهاش هماهنگ کنم و چیز ناسازگار پیشنهاد ندم. این چک، جای نظر پزشک خودت رو نمی‌گیره؛ برای تصمیم درمانی حتماً با پزشکت مشورت کن، من فقط روتین مراقبتی‌ت رو باهاش تنظیم می‌کنم.</p></details>
+      <details class="faq"><summary>امتیاز وفاداری چطور جمع و خرج می‌شه؟</summary><p>هر چک‌این هفتگی سر وقت ۱۰ امتیاز، چک عکس روز ۲۸ سی امتیاز، آنالیز مجدد روز ۹۰ پنجاه امتیاز و هر خرید کامل روتینت ۴۰ امتیاز داره. با ۱۰۰ امتیاز یه جلسه مشاوره رایگان می‌گیری و با ۲۰۰ امتیاز، ۱۰٪ تخفیف اشتراک بعدیت. امتیازها توی پرونده‌ت ثبت می‌شن و با تمدید اشتراک نمی‌سوزن.</p></details>
+      <details class="faq"><summary>اگه اشتراک رو گرفتم و راضی نبودم چی؟</summary><p>توی ۷ روز اول اشتراکت، فقط کافیه پیام بدی؛ اشتراکت لغو می‌شه و مبلغ روزهای استفاده‌نشده برمی‌گرده. بدون سؤال اضافه و بدون دردسر.</p></details>
     </div>
   </section>
 </main>
@@ -1130,9 +1290,9 @@ const CONSULTANT_CODES = ["KAZEMI-724", "LDORA-1405", "MOSHAVER-01"];
    قیمت و مدت هر پلن رو فقط از همین فهرست عوض کن؛ کارت‌های بخش «اشتراک باشگاه» و فرم فعال‌سازی خودشون از همین‌جا ساخته می‌شن.
    مدل اشتراک: آنالیز اول + گزارش رایگان، ۳ روز همراهی رایگان، از روز چهارم ادامه‌ی همراهی با اشتراک. */
 const SUBSCRIPTION_PLANS = [
-  { id:"m1", name:"اشتراک ماهانه", days:30, price:149000, feats:["همراهی و جواب سؤال‌های روتینت","چک عکس پیشرفت در روز ۲۸","یادآوری و تنظیم روتین"] },
-  { id:"m3", name:"اشتراک سه‌ماهه", days:90, price:399000, hot:1, feats:["همه‌ی امکان‌های پلن ماهانه","آنالیز مجدد کامل روز ۹۰ با دستگاه","مقایسه‌ی امتیازها با روز اول","اولویت پاسخ‌گویی در ایتا"] },
-  { id:"m12", name:"اشتراک سالانه", days:365, price:1190000, feats:["همه‌ی امکان‌های پلن سه‌ماهه","چهار آنالیز مجدد کامل در سال","همراهی یک سالِ کامل روتینت"] }
+  { id:"m1", name:"اشتراک ماهانه", days:30, price:149000, anchor:"برای شروع و زیر نظر گرفتن روتینت توی ماه اول", feats:["پرونده دیجیتال پوست و مو + تایم‌لاین امتیازها","چک‌لیست روزانه روتین و چک‌این هفتگی ۳۰ ثانیه‌ای","چک عکس پیشرفت روز ۲۸ و تنظیم روتین","چک سازگاری: دارو، رنگ مو یا درمان تازه رو قبلش باهام چک کن","یادآوری ضدآفتاب، اتمام محصول و نوبت چک"] },
+  { id:"m3", name:"اشتراک سه‌ماهه", days:90, price:399000, hot:1, anchor:"یه دوره کامل ۹۰ روزه؛ بازه‌ای که تغییر واقعی خودش رو نشون می‌ده", feats:["همه‌ی امکان‌های پلن ماهانه","برنامه کامل ۹۰ روزه با هدف مشخص برای هر دوره","آنالیز مجدد کامل روز ۹۰ با دستگاه + مقایسه امتیازها با روز اول","گزارش پیشرفت قابل ذخیره و اشتراک در پایان دوره","امتیاز وفاداری + اولویت پاسخ‌گویی در ایتا"] },
+  { id:"m12", name:"اشتراک سالانه", days:365, price:1190000, anchor:"برای کسی که می‌خواد کل سال، هر فصل، روتینش زیر نظر باشه", feats:["همه‌ی امکان‌های پلن سه‌ماهه","چهار آنالیز مجدد کامل در سال + تنظیم روتین با تغییر فصل","پروفایل دوم خانواده با تخفیف ویژه اعضا","آموزش‌های اختصاصی اعضا در طول سال","همراهی یک سالِ کامل روتینت"] }
 ];
 const PRODUCTS = [{"name": "تونر پوست چرب و مختلط لدورا کر ۲۰۰ میلی‌لیتر", "cat": "skin", "price": 900900, "tags": ["oily", "pores", "acne"], "type": "پوست چرب و مختلط", "desc": "پاک‌کننده عمقی منافذ صورت و گردن؛ چربی اضافه پوست را کم می‌کند و pH آن را تنظیم می‌کند.", "usage": "مقداری روی پد یا پنبه بریزید و روی صورت و گردن بکشید؛ نیازی به آبکشی نیست، روزی دو بار.", "img": "toner-oily.jpg"}, {"name": "تونر پوست نرمال تا خشک لدورا کر ۲۰۰ میلی‌لیتر", "cat": "skin", "price": 900900, "tags": ["dry", "hydration"], "type": "پوست نرمال تا خشک", "desc": "پاک‌کننده عمقی منافذ همراه با آبرسانی و اثر ضدالتهاب؛ pH پوست را تنظیم می‌کند.", "usage": "روی پد پنبه‌ای بریزید و روی صورت و گردن بکشید؛ بدون شست‌وشو، صبح و شب.", "img": "toner-dry.jpg"}, {"name": "میسلار واتر انواع پوست لدورا کر ۲۰۰ میلی‌لیتر", "cat": "skin", "price": 1010394, "tags": ["sensitive"], "type": "انواع پوست", "desc": "پاک‌کننده آرایش صورت، چشم و لب و آلودگی و چربی اضافه؛ آبرسان و التیام‌بخش، فاقد پارابن و رایحه.", "usage": "روی پد آرایشی بریزید و چشم‌ها، لب و کل صورت را پاک کنید.", "img": "micellar.jpg"}, {"name": "شیر پاک‌کن ویتامینه لدورا ۲۰۰ میلی‌لیتر", "cat": "skin", "price": 1163484, "tags": ["dry", "sensitive"], "type": "انواع پوست، حتی خشک و حساس (به‌جز دور چشم)", "desc": "پاک‌کننده صورت و آرایش‌های ضدآب؛ منافذ را کنترل می‌کند و هم‌زمان ترمیم‌کننده و مرطوب‌کننده است.", "usage": "روی پنبه یا پد بمالید و تمام صورت به‌جز دور چشم را پاک کنید؛ بعد با آب یا دستمال مرطوب تمیز کنید.", "img": "milk-cleanser.jpg"}, {"name": "اسکراب قهوه صورت و بدن لدورا هربال", "cat": "skin", "price": 1329240, "tags": ["spots", "pores", "comedone"], "type": "صورت و بدن", "desc": "لایه‌بردار صورت و بدن؛ به کاهش سلولیت و موهای زیرپوستی کمک می‌کند و آبرسان و جوان‌ساز است.", "usage": "ظرف را تکان دهید؛ روی پوست مرطوب ۱ تا ۲ دقیقه با حرکات دورانی ماساژ دهید و با آب ولرم آبکشی کنید.", "img": "coffee-scrub.jpg"}, {"name": "کرم آبرسان قوی لدورا", "cat": "skin", "price": 1342575, "tags": ["hydration", "dry", "wrinkles"], "type": "انواع پوست", "desc": "رطوبت‌رسان قوی و سبک؛ الاستیسیته پوست را بهتر می‌کند، محرک کلاژن‌سازی است و چروک‌های سطحی را کاهش می‌دهد.", "usage": "روی پوست تمیز صورت و گردن بمالید و ماساژ دهید تا جذب شود.", "img": "hydrating-cream.jpg"}, {"name": "کرم لیفتینگ صورت و گردن ماساژوردار لدورا کر ۱۰۰ میلی‌لیتر", "cat": "skin", "price": 1939626, "tags": ["wrinkles"], "type": "انواع پوست، ۲۵ سال به بالا", "desc": "کرم لیفت و جوان‌سازی صورت و گردن با سر ماساژور که اثر آن را چند برابر می‌کند؛ ضدچروک و محرک کلاژن‌سازی.", "usage": "روی پوست تمیز بمالید و هر ناحیه را حدود ۵ دقیقه ماساژ دهید؛ گونه و گردن از پایین به بالا.", "img": "lifting-cream.jpg"}, {"name": "کرم دور چشم جوان‌کننده و رفع‌کننده تیرگی لدورا کر ۳۰ میلی‌لیتر", "cat": "skin", "price": 919269, "tags": ["spots", "wrinkles"], "type": "انواع پوست، ۲۰ سال به بالا", "desc": "آبرسانی، ترمیم و محافظت از پوست دور چشم؛ جوان‌ساز، کاهنده چروک و رفع‌کننده تیرگی دور چشم.", "usage": "روزی یک تا دو بار، مقدار کمی را با ضربات ملایم انگشت حلقه دور چشم پخش کنید.", "img": "eye-cream.jpg"}, {"name": "کرم ضدچروک خاویار لدورا ۵۰ میلی‌لیتر", "cat": "skin", "price": 3561000, "tags": ["wrinkles", "dry"], "type": "انواع پوست، ۲۵ سال به بالا", "desc": "کلاژن‌ساز قوی و کاهش‌دهنده چروک با بافت ابریشمی و سبک؛ از افتادگی پوست پیشگیری می‌کند.", "usage": "روی پوست تمیز صورت و گردن بمالید و ماساژ دهید تا جذب شود.", "img": "caviar-antiwrinkle.jpg"}, {"name": "کرم شب انار لدورا — روشن‌کننده شب صورت و گردن ۵۰ میل", "cat": "skin", "price": 5338710, "tags": ["spots"], "type": "انواع پوست (صورت، گردن و دکلته)", "desc": "روشن‌کننده شب صورت و گردن با سلول بنیادی انار؛ برای کاهش لک‌های پوستی در طول شب.", "usage": "شب‌ها پس از تونر و سرم، ۴۰ تا ۷۰ ثانیه روی صورت و گردن ماساژ دهید و بگذارید تا صبح بماند؛ ۱۵ دقیقه پیش از خواب استفاده کنید.", "img": "pomegranate-night.jpg"}, {"name": "سرم پرکننده و سفت‌کننده صورت وایپر لدورا ۳۰ میلی‌لیتر", "cat": "skin", "price": 6199906, "tags": ["wrinkles"], "type": "انواع پوست", "desc": "سرم پرکننده و سفت‌کننده صورت با فناوری سم افعی سنتزی؛ چروک‌های عمقی را کاهش می‌دهد و محرک کلاژن‌سازی است.", "usage": "پس از پاکسازی، ۲ تا ۳ دقیقه با حرکات دورانی ماساژ دهید، ۵ تا ۷ دقیقه صبر کنید و بگذارید ۲ ساعت بماند؛ بهترین زمان ۳ تا ۴ ساعت پیش از خواب است.", "img": "viper-serum.jpg"}, {"name": "محلول آرایش‌پاک‌کن دوفاز ویتامینه لدورا ۲۰۰ میل", "cat": "skin", "price": 959364, "tags": ["sensitive", "dry"], "type": "انواع پوست", "desc": "پاک‌کننده صورت و دور چشم؛ آرایش‌های ضدآب را پاک می‌کند و پاکسازی عمقی انجام می‌دهد.", "usage": "ظرف را خوب تکان دهید، روی پنبه یا پد بریزید و تمام صورت را پاک کنید.", "img": "two-phase.jpg"}, {"name": "صابون گیاهی عسل و زعفران لدورا هربال ۷۰ گرم", "cat": "skin", "price": 908322, "tags": ["spots", "hydration"], "type": "انواع پوست", "desc": "صابون گیاهی تمیزکننده و جوان‌ساز؛ پوست را روشن و شفاف می‌کند، به بهبود آکنه کمک می‌کند و رطوبت پوست را حفظ می‌کند.", "usage": "صابون را خیس کنید، کف آن را با حرکات دورانی روی پوست ماساژ دهید و آبکشی کنید.", "img": "honey-soap.jpg"}, {"name": "کرم ضدآفتاب بی‌رنگ و فاقد چربی SPF50 لدورا کر ۸۰ میلی‌لیتر", "cat": "skin", "price": 1879605, "tags": ["spots", "oily", "sensitive"], "type": "انواع پوست، ۱۲ سال به بالا", "desc": "ضدآفتاب بی‌رنگ و فاقد چربی با ۷ فیلتر محافظ در برابر UVA/UVB، نور آبی و رادیکال‌های آزاد؛ سبک و بدون رد سفیدی.", "usage": "یک پمپ روی صورت تمیز بمالید تا کامل جذب شود؛ ۵ تا ۱۰ دقیقه بعد از آن محصول دیگری استفاده نکنید.", "img": "sunscreen.jpg"}, {"name": "شامپو گیاهی ضدشوره لدورا هربال ۳۰۰ میلی‌لیتر", "cat": "hair", "price": 799444, "tags": ["dandruff", "scalp_oily", "inflammation"], "type": "مو و پوست سر دارای شوره (خشک و چرب)", "desc": "شوره چرب و خشک را برطرف می‌کند، التهاب و خارش کف سر را کم می‌کند و چربی پوست سر را متعادل نگه می‌دارد.", "usage": "روی موی مرطوب ماساژ دهید و پس از ۲ تا ۳ دقیقه آبکشی کنید.", "img": "shampoo-antidandruff.jpg"}, {"name": "شامپو گیاهی مناسب موهای چرب لدورا هربال ۳۰۰ میلی‌لیتر", "cat": "hair", "price": 665380, "tags": ["scalp_oily"], "type": "مو و پوست سر چرب", "desc": "چربی کف سر را کنترل می‌کند، مو را تقویت می‌کند و از ریزش ناشی از چربی جلوگیری می‌کند؛ مناسب مصرف روزانه.", "usage": "روی موی خیس ماساژ دهید و پس از ۲ تا ۳ دقیقه آبکشی کنید.", "img": "shampoo-oily.jpg"}, {"name": "شامپو گیاهی مناسب موهای خشک و آسیب‌دیده لدورا هربال ۳۰۰ میلی‌لیتر", "cat": "hair", "price": 665380, "tags": ["hair_damage", "scalp_dry"], "type": "موهای خشک و آسیب‌دیده", "desc": "موهای خشک و آسیب‌دیده را تمیز، بازسازی، آبرسانی و تغذیه می‌کند و آسیب ناشی از خشکی را برطرف می‌کند.", "usage": "روی موی خیس ماساژ دهید و پس از ۲ تا ۳ دقیقه آبکشی کنید.", "img": "shampoo-dry.jpg"}, {"name": "شامپو گیاهی مناسب موهای معمولی لدورا هربال ۳۰۰ میلی‌لیتر", "cat": "hair", "price": 665380, "tags": [], "type": "موهای معمولی", "desc": "تقویت‌کننده و احیاکننده مو؛ از ریزش و خارش جلوگیری می‌کند، حجم‌دهنده و درخشان‌کننده است؛ مناسب مصرف روزانه.", "usage": "روی موی خیس ماساژ دهید و پس از ۲ تا ۳ دقیقه آبکشی کنید.", "img": "shampoo-normal.jpg"}, {"name": "ماسک گیاهی نرم‌کننده و تقویت‌کننده مو لدورا هربال ۲۰۰ میلی‌لیتر", "cat": "hair", "price": 633323, "tags": ["hair_damage"], "type": "انواع مو — بیرون حمام", "desc": "ماسک بعد از حمام برای سلامت، نرمی و درخشندگی مو؛ بافت مو را ترمیم و تقویت می‌کند و رنگ مو را تثبیت می‌کند.", "usage": "پس از حمام روی ساقه موی نیمه‌مرطوب ماساژ دهید؛ نیازی به آبکشی نیست.", "img": "mask-softening.jpg"}, {"name": "ماسک موی کراتینه و پروتئینه لدورا هربال ۲۰۰ میلی‌لیتر", "cat": "hair", "price": 680796, "tags": ["hair_damage"], "type": "انواع مو — داخل حمام", "desc": "ماسک داخل حمام با کراتین و پروتئین ابریشم؛ کوتیکول مو را بازسازی می‌کند و نرمی و درخشندگی می‌دهد.", "usage": "پس از شامپو روی ساقه مو بمالید و پس از ۵ دقیقه آبکشی کنید.", "img": "mask-keratin.jpg"}, {"name": "تونیک گیاهی تقویت‌کننده و ضدریزش موی سر لدورا هربال ۴۰ میلی‌لیتر", "cat": "hair", "price": 621398, "tags": ["hair_loss", "follicle"], "type": "پوست سر و ریشه مو", "desc": "تونیک تقویت و احیای فولیکول مو؛ از ریزش پیشگیری و آن را کنترل می‌کند و محرک رویش دوباره مو است.", "usage": "حداقل ۴۰ شب متوالی، هر شب ۳ تا ۵ قطره روی کف سر، دو ساعت پیش از حمام، ماساژ دهید.", "img": "hair-tonic.jpg"}, {"name": "تونیک تقویت‌کننده ابرو گیاهی لدورا هربال", "cat": "hair", "price": 572006, "tags": ["hair_loss"], "type": "ابرو", "desc": "تونیک تقویت‌کننده ابرو برگرفته از عصاره‌ها و روغن‌های گیاهی؛ از ریزش ابرو پیشگیری می‌کند و رشد آن را افزایش می‌دهد.", "usage": "هر شب ۱ تا ۲ قطره روی ابرو بمالید و ماساژ دهید؛ تا ۶ ساعت شست‌وشو ندهید.", "img": "brow-tonic.jpg"}, {"name": "سرم مو خاویار لدورا", "cat": "hair", "price": 2918720, "tags": ["hair_damage"], "type": "انواع مو، ۱۵ سال به بالا", "desc": "سرم تقویت‌کننده مو با عصاره خاویار؛ ضخامت و حجم مو را افزایش می‌دهد، ساقه را آبرسانی می‌کند، ضد وز و گره است و از مو در برابر آفتاب و آلودگی محافظت می‌کند.", "usage": "روی موی تمیز بمالید و ماساژ دهید؛ نیازی به آبکشی نیست.", "img": "caviar-hair-serum.jpg"}, {"name": "روغن آرگان لدورا ۵۰ میلی‌لیتر", "cat": "hair", "price": 1849440, "tags": ["hair_damage", "scalp_dry"], "type": "انواع پوست و مو", "desc": "روغن چندمنظوره برای پوست، مو و ناخن؛ خشکی و چروک‌های سطحی را برطرف می‌کند و مو را ترمیم و درخشان می‌کند.", "usage": "روی پوست یا موی تمیز ماساژ دهید؛ نیازی به آبکشی نیست.", "img": "argan-oil.jpg"}, {"name": "شامپو بدن گیاهی لدورا هربال ۳۰۰ میلی‌لیتر", "cat": "body", "price": 640332, "tags": ["dry", "sensitive"], "type": "انواع پوست بدن", "desc": "شوینده گیاهی بدن با آبرسانی؛ از خارش و حساسیت ناشی از خشکی پیشگیری می‌کند و pH سازگار با پوست دارد.", "usage": "روی لیف یا اسفنج مرطوب بریزید، بدن را با کف ماساژ دهید و آبکشی کنید.", "img": "body-wash.jpg"}, {"name": "کرم گیاهی نرم‌کننده دست و صورت لدورا هربال ۵۰ میلی‌لیتر", "cat": "body", "price": 659500, "tags": ["dry"], "type": "پوست نرمال و خشک دست و صورت", "desc": "نرم‌کننده و مرطوب‌کننده روزانه دست و صورت؛ آسیب‌های ناشی از خشکی و کم‌آبی پوست را ترمیم می‌کند.", "usage": "روی پوست کاملاً تمیز بمالید.", "img": "hand-cream.jpg"}, {"name": "کرم چندمنظوره ترک پا لدورا ۱۰۰ گرم", "cat": "body", "price": 564671, "tags": ["dry"], "type": "کف پا و پوست خشک", "desc": "کرم ترمیم‌کننده کف پا و ترک‌ها؛ رطوبت‌رسان قوی و ضدالتهاب و برای خشکی قوزک، زانو و آرنج هم مناسب است.", "usage": "پا را با آب ولرم بشویید و خشک کنید، سپس کرم را ماساژ دهید تا جذب شود.", "img": "foot-cream.jpg"}, {"name": "کرم ضدآفتاب رنگی لدورا کر SPF50 فاقد چربی", "cat": "skin", "price": 1200400, "tags": ["spots", "oily"], "type": "انواع پوست", "desc": "ضدآفتاب رنگی فاقد چربی با پوشش یکدست شبیه کرم‌پودر که هم‌زمان از پوست در برابر UVA و UVB محافظت می‌کند.", "usage": "۱۵ تا ۲۰ دقیقه قبل از بیرون رفتن، یک لایه مناسب روی پوست تمیز بمالید و صبر کنید کامل جذب شود؛ هر ۲ تا ۳ ساعت یک بار تمدید کنید.", "img": "tinted-sunscreen.jpg"}, {"name": "ژل شستشوی صورت ماساژوردار لدورا کر ۱۰۰ میلی‌لیتر", "cat": "skin", "price": 1051947, "tags": ["pores", "oily", "comedone"], "type": "انواع پوست", "desc": "شوینده عمقی صورت با براش سیلیکونی آنتی‌باکتریال همراه و عصاره ریشه توت سفید و انگور وینیفرا (Vitis Vinifera)، برای پاکسازی و شفافیت پوست.", "usage": "سر سیلیکونی را بچرخانید و تیوپ را آرام فشار دهید تا ژل روی براش‌ها بیاید؛ ۵ تا ۷ دقیقه با حرکات دورانی روی صورت ماساژ دهید و با آب سرد بشویید.", "img": "face-wash-gel.jpg"}, {"name": "ماسک پیل‌آف لدورا ۱۵۰ میلی‌لیتر", "cat": "skin", "price": 955888, "tags": ["comedone", "acne", "pores"], "type": "انواع پوست", "desc": "ماسک لایه‌بردار جداشونده برای پاکسازی عمقی، رفع جوش‌های سرسیاه و زیرپوستی و شادابی پوست.", "usage": "یک لایه مناسب روی پوست تمیز بمالید؛ ۲۰ دقیقه صبر کنید تا خشک شود، بعد از پایین به بالا جداش کنید. پوست چرب و مختلط هفته‌ای ۱ تا ۲ بار، پوست معمولی و خشک هفته‌ای ۱ بار.", "img": "peel-off-mask.jpg"}, {"name": "ماسک اسکراب عصاره صدف دریایی لدورا ۱۵۰ میلی‌لیتر", "cat": "skin", "price": 938223, "tags": ["spots", "pores"], "type": "انواع پوست", "desc": "اسکراب کرمی حاوی صدف دریایی برای پاکسازی عمقی، رفع لک و جوش، قابض منافذ و محرک کلاژن‌سازی.", "usage": "مقدار مناسبی روی کل صورت (به‌جز دور چشم) حدود ۳ دقیقه با حرکات دورانی ماساژ دهید؛ بعد با آب یا تونر به‌آرامی تمیز کنید. حداقل هفته‌ای یک بار استفاده شود.", "img": "sea-shell-scrub.jpg"}, {"name": "کرم روز روشن‌کننده انار لدورا ۵۰ میلی‌لیتر", "cat": "skin", "price": 4896450, "tags": ["spots"], "type": "انواع پوست", "desc": "کرم روز روشن‌کننده سری انار با فناوری Cosmetic Drone و سلول بنیادی انار برای کاهش هوشمند لک و یکدست‌کردن رنگ پوست در طول روز.", "usage": "بعد از ژل شستشو و تونر انار، مقدار کافی روی صورت، گردن و دکلته بمالید و ۲۰ تا ۴۰ ثانیه دورانی ماساژ دهید؛ ۴ تا ۵ دقیقه صبر کنید تا جذب شود. دوره مصرف پیشنهادی صفحه محصول: ۲۸ تا ۵۶ روز.", "img": "pomegranate-day.jpg"}, {"name": "سرم روشن‌کننده صورت انار لدورا ۳۰ میلی‌لیتر", "cat": "skin", "price": 3790800, "tags": ["spots"], "type": "انواع پوست", "desc": "سرم روشن‌کننده سری انار برای کاهش لک و تیرگی، آبرسانی عمقی و جوانسازی؛ مکمل کرم‌های روز و شب انار.", "usage": "بعد از ژل شستشو و تونر انار، مقدار کافی روی صورت، گردن و دکلته ۲ تا ۳ دقیقه دورانی ماساژ دهید تا جذب شود و تا ۲ ساعت روی پوست بماند. بهترین زمان مصرف ۲ تا ۳ ساعت قبل از خواب است؛ دوره مصرف ۲۸ تا ۵۶ روز.", "img": "pomegranate-serum.jpg"}, {"name": "تونر روشن‌کننده انار لدورا ۳۰۰ میلی‌لیتر", "cat": "skin", "price": 5007000, "tags": ["spots"], "type": "انواع پوست", "desc": "تونر روشن‌کننده ۳۰۰ میلی‌لیتری سری انار برای پاکسازی نهایی، آبرسانی و آماده‌سازی پوست برای سرم و کرم انار.", "usage": "بعد از ژل شستشو و ماسک انار، مقدار کافی روی پد آرایشی بریزید و روی صورت (به‌جز دور چشم)، گردن و دکلته دورانی بکشید؛ ۲ تا ۳ دقیقه صبر کنید تا جذب شود. دوره مصرف ۲۸ تا ۵۶ روز.", "img": "pomegranate-toner.jpg"}, {"name": "ماسک روشن‌کننده صورت و گردن انار لدورا ۱۰۰ میلی‌لیتر", "cat": "skin", "price": 3032640, "tags": ["spots"], "type": "انواع پوست", "desc": "ماسک ژلی روشن‌کننده سری انار با عصاره گل ختمی و آلوئه‌ورا برای کاهش هایپرپیگمنتیشن و شفافیت پوست صورت و گردن.", "usage": "بعد از ژل شستشو، روی کل صورت و گردن (به‌جز دور چشم و لب) بمالید؛ ۵ تا ۷ دقیقه صبر کنید تا جذب شود و بعد از ۳۰ تا ۴۰ دقیقه با آب ولرم بشویید و با تونر انار پاک کنید. دوره مصرف ۲۸ تا ۵۶ روز.", "img": "pomegranate-mask.jpg"}, {"name": "کرم ضدلک و ضدجوش خاویار لدورا", "cat": "skin", "price": 2528640, "tags": ["acne", "spots"], "type": "پوست دارای لک و جوش", "desc": "کرم حاوی عصاره خاویار، روغن دانه چای سیاه و جوجوبا برای کنترل جوش، کاهش التهاب و رفع لک‌های پوستی.", "usage": "پوست را تمیز کنید و مقدار مناسبی روی قسمت‌هایی از صورت و گردن که لک یا جوش دارند بزنید؛ بهتر است شب قبل از خواب استفاده شود و بعد از مصرف در معرض نور مستقیم آفتاب قرار نگیرید.", "img": "caviar-anti-spot.jpg"}, {"name": "کرم روشن‌کننده و مرطوب‌کننده خاویار لدورا کر ۵۰ میلی‌لیتر", "cat": "skin", "price": 3419680, "tags": ["spots", "hydration"], "type": "انواع پوست", "desc": "کرم روشن‌کننده و آبرسان قوی با عصاره خاویار، هیالورونات سدیم و اسکوالان برای پیشگیری از لک آفتابی و بهبود چروک.", "usage": "پوست را تمیز کنید، مقدار مناسبی روی صورت و گردن (به‌ویژه جاهای تیره و لک‌ها) بزنید و ماساژ دهید تا جذب شود؛ بعد از مصرف در معرض نور مستقیم آفتاب قرار نگیرید.", "img": "caviar-brightening.jpg"}, {"name": "ماسک پودری اسپیرولینا لدورا هربال ۱۰ عددی", "cat": "skin", "price": 688880, "tags": ["hydration"], "type": "انواع پوست", "desc": "ماسک پودری جلبک اسپیرولینا که با آب یا گلاب خمیری می‌شود؛ در گونه‌های شاداب‌کننده، ویتامینه، آبرسان و روشن‌کننده عرضه شده است.", "usage": "محتوای یک بسته را با مقدار مناسبی آب یا گلاب مخلوط کنید تا خمیری شود؛ ۲۰ تا ۳۰ دقیقه روی صورت بگذارید و بعد با آب سرد بشویید. برای نتیجه بهتر، چند قطره روغن بادام هم به ماسک اضافه کنید.", "img": "spirulina-powder-mask.jpg"}, {"name": "ماسک هیدروژلی اسپیرولینا لدورا ۱۲ عددی", "cat": "skin", "price": 602807, "tags": ["hydration", "pores"], "type": "انواع پوست", "desc": "ماسک پودری هیدروژلی اسپیرولینا برای آبرسانی، بستن منافذ و کاهش جوش سرسیاه.", "usage": "صورت را بشویید و خشک کنید؛ محتوای یک ساشه را با ۳۵ سی‌سی آب یک‌باره مخلوط کنید و با براش یک لایه ضخیم روی کل صورت (به‌جز دور چشم و لب) بمالید؛ بعد از ۱۵ تا ۲۰ دقیقه از پایین جداش کنید، صورت را بشویید و ماساژ دهید.", "img": "spirulina-hydrogel.jpg"}, {"name": "شامپو تقویت‌کننده رشد مو کراتینه لدورا کر ۳۸۰ میلی‌لیتر", "cat": "hair", "price": 793564, "tags": ["hair_loss", "hair_damage"], "type": "انواع مو", "desc": "شامپو کراتینه لدورا کر برای پیشگیری از ریزش، تسریع رشد و بازسازی ساختار مو؛ متفاوت از شامپوهای گیاهی هربال.", "usage": "مقدار کافی روی موی مرطوب بریزید، کمی ماساژ دهید تا یکنواخت پخش شود و آبکشی کنید؛ اگر لازم بود شست‌وشو را تکرار کنید.", "img": "keratin-shampoo.jpg"}, {"name": "شامپو بدون سولفات روزانه لدورا هربال ۲۰۰ میلی‌لیتر", "cat": "hair", "price": 793564, "tags": ["scalp_dry", "hair_damage"], "type": "انواع مو، به‌ویژه خشک و رنگ‌شده", "desc": "شامپو روزانه فاقد سولفات، نمک و پارابن با عصاره انار و روغن آرگان؛ تثبیت‌کننده رنگ مو.", "usage": "مقدار کافی کف دست بریزید و به‌آرامی روی موهای خیس ماساژ دهید؛ بعد از یک دقیقه آبکشی کنید. در هر بار حمام این کار را دو بار انجام دهید.", "img": "sulfate-free-shampoo.jpg"}, {"name": "کرم نرم‌کننده و صاف‌کننده مو لدورا کر ۲۰۰ میلی‌لیتر", "cat": "hair", "price": 1834324, "tags": ["hair_damage"], "type": "موهای وز و فر", "desc": "کرم دومحفظه‌ای (کرم + ژل) برای صاف‌کردن موهای وز و فر، ترمیم کوتیکول، پیشگیری از موخوره و الکتریسیته ساکن.", "usage": "بعد از شامپو و آبکشی، مقداری روی موی تمیز و مرطوب ۳ دقیقه ماساژ دهید؛ ۱۰ دقیقه صبر کنید و بعد آبکشی کنید.", "img": "hair-smoothing-cream.jpg"}, {"name": "تونیک تقویت‌کننده رشد مو مالتودکسترین لدورا ۲۰۰ میلی‌لیتر", "cat": "hair", "price": 1102320, "tags": ["hair_loss", "follicle"], "type": "پوست سر و ریشه مو", "desc": "تونیک اسپری ۲۰۰ میلی‌لیتری برای استفاده شبانه روی کف سر؛ تقویت فولیکول، رشد مجدد و افزایش ضخامت مو.", "usage": "هر شب اول کف سر را با شامپو لدورا تمیز کنید؛ بعد مقدار کافی از تونیک را روی کف سر اسپری کنید و چند دقیقه ماساژ دهید تا کامل جذب شود. این تونیک نیازی به آبکشی ندارد.", "img": "maltodextrin-tonic.jpg"}, {"name": "صابون گیاهی کاج و مریم‌گلی لدورا هربال ۷۰ گرم", "cat": "body", "price": 908322, "tags": ["acne", "oily"], "type": "پوست چرب و جوش‌دار", "desc": "پن گیاهی کاج و مریم‌گلی؛ کنترل‌کننده چربی، آنتی‌باکتریال و ضدتعریق و کمک به رفع خارش و اگزما.", "usage": "صابون را خیس کنید و با کفش پوست را دورانی ماساژ دهید و آبکشی کنید؛ اگر خواستید به‌عنوان اسکراب استفاده کنید، خود صابون را مستقیم روی پوست ماساژ دهید. برای شست‌وشوی روزانه دست، صورت و بدن، روزی یک تا دو بار مناسب است.", "img": "pine-sage-soap.jpg"}, {"name": "مام دئودورانت رولی لدورا فرگرنس مدل EMOTIONAL", "cat": "body", "price": 566617, "tags": [], "type": "بانوان", "desc": "دئودورانت رولی زنانه با روغن درخت چای و بادام شیرین؛ آنتی‌باکتریال، ضدتعریق و خوشبوکننده با ماندگاری ۲۴ ساعته.", "usage": "بعد از حمام روی پوست تمیز بکشید و اجازه دهید خشک شود.", "img": "deo-emotional.png"}, {"name": "مام دئودورانت رولی لدورا فرگرنس مدل MANFUL", "cat": "body", "price": 566617, "tags": [], "type": "آقایان", "desc": "دئودورانت رولی مردانه ۵۰ میلی‌لیتری با کنترل بوی تعریق تا ۲۴ ساعت.", "usage": "بعد از حمام روی پوست تمیز بکشید و اجازه دهید خشک شود.", "img": "deo-manful.jpg"}, {"name": "کرم‌پودر لدورا", "cat": "makeup", "price": 1651360, "tags": [], "type": "انواع پوست", "desc": "کرم‌پودر مات و مخملی با بافت سبک، کلاژن‌ساز و ضدآب با ماندگاری حدود ۱۲ ساعت؛ در چند رنگ (روشن، طبیعی، برنزه و بژ) عرضه می‌شود.", "usage": "مقدار کمی را نقطه‌ای روی پیشانی، چانه، بینی و گونه‌ها بزنید و یکنواخت پخش کنید؛ می‌توانید از قلم‌مو هم استفاده کنید. برای آرایش حرفه‌ای، قبلش کرم آبرسان لدورا بزنید.", "img": "foundation.jpg"}, {"name": "ریمل حجم‌دهنده و بلندکننده مژه لدورا", "cat": "makeup", "price": 1743000, "tags": [], "type": "مژه", "desc": "ریمل ضدآب و فاقد سرب لدورا بیوتی برای حجم‌دهی و بلندکردن مژه‌ها؛ در رنگ‌های مشکی، قهوه‌ای و سرمه‌ای عرضه می‌شود (قیمت درج‌شده، قیمت پایه فهرست مرجع است).", "usage": "روی مژه‌های تمیز، برس ریمل را از ریشه تا انتهای ساقه مژه بکشید.", "img": "mascara.jpg"}, {"name": "رژ لب جامد نیمه‌مات حرارتی لدورا کد LP10", "cat": "makeup", "price": 1588029, "tags": [], "type": "لب", "desc": "رژ جامد حرارتی (بالم لب حرارتی) که با دمای لب رنگ می‌گیرد؛ فاقد سرب و حاوی موم زنبور عسل برای نرمی لب.", "usage": "رژ را وسط لب بالا بگذارید و تا گوشه‌های لب بکشید؛ لب پایین را هم همین‌طور بزنید. لایه‌لایه بزنید تا به رنگ دلخواهتان برسید.", "img": "lipstick-lp10.jpg"}, {"name": "رژ لب جامد نیمه‌مات لدورا کد LP13", "cat": "makeup", "price": 247104, "tags": [], "type": "لب", "desc": "رژ جامد نیمه‌مات لدورا بیوتی، فاقد سرب و حاوی موم زنبور عسل.", "usage": "رژ را وسط لب بالا بگذارید و تا گوشه‌های لب بکشید؛ لب پایین را هم همین‌طور بزنید. لایه‌لایه بزنید تا به رنگ دلخواهتان برسید.", "img": "lipstick-lp13.jpg"}, {"name": "بادی اسپلش زنانه لدورا فرگرنس مدل Attitude", "cat": "fragrance", "price": 870271, "tags": [], "type": "بدن — بانوان", "desc": "بادی‌اسپلش ۱۲۰ میلی‌لیتری لدورا فرگرنس که پوست را هیدراته و خوشبو می‌کند؛ رایحه زنانه Attitude از گروه بویایی گل‌دار: نت شروع لیمو ترش و لیمو، نت میانی گل صدتومانی و سیب، نت پایانی مشک و چوب سدر.", "usage": "بعد از حمام و خشک‌کردن بدن، وقتی پوست هنوز کمی مرطوب است، روی کل بدن اسپری کنید و صبر کنید تا جذب شود.", "img": "bodysplash-attitude.jpg"}];
 const CATS = { skin:"پوست", hair:"مو", body:"بدن", makeup:"آرایشی", fragrance:"عطر و خوشبوکننده" };
@@ -1285,13 +1445,7 @@ $("#cartBtn").addEventListener("click", ()=> document.getElementById("pay").scro
 const SHOP_CARD_NUMBER = "6221061215520976";
 const SHOP_CARD_HOLDER = "مریم کاظمی سهلوانی";
 (function(){
-  const numEl=$("#cardNum"), noteEl=$("#cardNote"), holderEl=$("#cardHolder");
-  if(SHOP_CARD_NUMBER){
-    numEl.textContent = SHOP_CARD_NUMBER.replace(/\D/g,"").replace(/(.{4})/g,"$1 ").trim();
-    if(SHOP_CARD_HOLDER) holderEl.textContent = SHOP_CARD_HOLDER;
-  } else {
-    noteEl.innerHTML = "شماره کارت فروشگاه در حال به‌روزرسانی است؛ برای پرداخت این سفارش، از دکمه «💬 چت با مشاور» پایین صفحه هماهنگ کن.";
-  }
+  /* شماره کارت حالا روی خودِ عکس کارت چاپ شده؛ این بخش فقط دکمه «کپی شماره کارت» رو فعال نگه می‌داره. */
   $("#copyCard").addEventListener("click", ()=>{
     if(SHOP_CARD_NUMBER) copyText(SHOP_CARD_NUMBER.replace(/\D/g,""), "شماره کارت کپی شد ✓ حالا توی اپ بانکت پیستش کن");
     else toast("شماره کارت فروشگاه در حال به‌روزرسانیه؛ از چت سایت بپرس 🌿");
@@ -2102,6 +2256,7 @@ $("#anForm").addEventListener("submit", e=>{
   const picks=suggestions(joined);
   const report=buildAnalysis(A, tags, picks, devFinds);
   $("#report").innerHTML=report.html;
+  if(window.setupVoiceReport) window.setupVoiceReport();
   setWStep(4);
   document.querySelectorAll("#report .score .fill").forEach(fl=>{
     const w=fl.style.width; fl.style.width="0%";
@@ -2207,6 +2362,7 @@ $("#downloadReport").addEventListener("click", ()=>{
       +'<span class="pname"></span>'
       +'<span class="pprice">'+faPrice(p.price)+' <small>/ '+faNum(p.days)+' روز همراهی</small></span>'
       +'<span class="pday">یعنی روزی فقط '+faPrice(perDay)+' — کمتر از قیمت یه چای ☕</span>'
+      +(p.anchor? '<span class="anchor">'+p.anchor+'</span>' : "")
       +(save>0? '<span class="save">💰 '+faPrice(save)+' ارزون‌تر از خرید ماه‌به‌ماه</span>' : "")
       +'<ul>'+p.feats.map(f=>"<li>"+f+"</li>").join("")+'</ul>'
       +'<button type="button" class="add-btn plan-btn">می‌خوام این پلن رو بگیرم 💛</button>';
@@ -2268,6 +2424,158 @@ $("#downloadReport").addEventListener("click", ()=>{
   var s=document.getElementById("ctaSkin"), h=document.getElementById("ctaHair");
   if(s) s.addEventListener("click", function(){ go("skin"); });
   if(h) h.addEventListener("click", function(){ go("hair"); });
+})();
+</script>
+<script>
+"use strict";
+/* ===== تحلیل صوتی: گزارش ساخته‌شده با صدای خود دستگاه خونده می‌شه (موتور رایگان و داخلی مرورگر؛ بدون سرور و هزینه) ===== */
+(function(){
+  var box=document.getElementById("voiceBox");
+  var modeText=document.getElementById("modeText"), modeVoice=document.getElementById("modeVoice");
+  if(!box||!modeText||!modeVoice) return;
+  var playBtn=document.getElementById("vPlay"), stopBtn=document.getElementById("vStop"),
+      rateSel=document.getElementById("vRate"), fill=document.getElementById("vFill"),
+      status=document.getElementById("vStatus"), note=document.getElementById("vNote");
+  var synth=window.speechSynthesis||null;
+  var chunks=[], idx=0, state="idle", gen=0, keepAlive=null;
+
+  function vFa(n){ return Number(n).toLocaleString("fa-IR"); }
+  function cleanForSpeech(t){
+    return t
+      .replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\u{FE0F}]/gu," ")
+      .replace(/[✅✔★☆•·]/g," ")
+      .replace(/←/g,"، ")
+      .replace(/Lizze HAIR DECODE/gi,"دستگاه لیزه")
+      .replace(/LIZZE/gi,"لیزه")
+      .replace(/SPF\s?(\d+)/gi,"اس‌پی‌اف $1")
+      .replace(/\s+/g," ")
+      .trim();
+  }
+  function buildChunks(){
+    var rep=document.getElementById("report");
+    if(!rep||!rep.children.length) return [];
+    var clone=rep.cloneNode(true);
+    /* بخش «سؤال از مشاور» و دکمه‌ها و فیلدها توی نسخه صوتی نیستن */
+    clone.querySelectorAll("textarea").forEach(function(t){ var s=t.closest(".rep-sec"); if(s) s.remove(); });
+    clone.querySelectorAll("button,textarea,input,select").forEach(function(n){ n.remove(); });
+    clone.querySelectorAll("div,p,h4,h5,li,ol,ul,span.chip").forEach(function(n){ n.appendChild(document.createTextNode("\n")); });
+    var lines=(clone.textContent||"").split(/\n+/).map(function(s){ return s.trim(); }).filter(Boolean);
+    var out=[];
+    lines.forEach(function(line){
+      var parts=line.match(/[^.!؟?؛:]+[.!؟?؛:]?/g)||[line];
+      var buf="";
+      parts.forEach(function(p){
+        p=p.trim(); if(!p) return;
+        if(buf && (buf+" "+p).length>160){ out.push(buf); buf=p; }
+        else buf=buf? buf+" "+p : p;
+        while(buf.length>180){ out.push(buf.slice(0,180)); buf=buf.slice(180).trim(); }
+      });
+      if(buf) out.push(buf);
+    });
+    return out.map(cleanForSpeech).filter(function(c){ return c.length>1; });
+  }
+  function faVoice(){
+    if(!synth) return null;
+    var vs=synth.getVoices();
+    for(var i=0;i<vs.length;i++){ if(/^fa/i.test(vs[i].lang||"")) return vs[i]; }
+    for(var j=0;j<vs.length;j++){ if(/persian|farsi/i.test(vs[j].name||"")) return vs[j]; }
+    return null;
+  }
+  function setUI(){
+    box.classList.toggle("playing", state==="playing");
+    playBtn.textContent = state==="playing"? "⏸" : "▶";
+    playBtn.setAttribute("aria-label", state==="playing"? "مکث تحلیل صوتی" : "پخش تحلیل صوتی");
+    fill.style.width=(chunks.length? Math.round(idx/chunks.length*100):0)+"%";
+    if(!synth){ status.textContent="مرورگرت پخش صدا رو پشتیبانی نمی‌کنه 🌿"; return; }
+    if(state==="playing") status.textContent="داره می‌خونه… بخش "+vFa(Math.min(idx+1,chunks.length))+" از "+vFa(chunks.length);
+    else if(state==="paused") status.textContent="مکث شد — بخش "+vFa(Math.min(idx+1,chunks.length))+" از "+vFa(chunks.length);
+    else if(state==="done"){ status.textContent="تموم شد ✓ اگه خواستی دوباره گوش بدی، پخش رو بزن"; fill.style.width="100%"; }
+    else status.textContent=chunks.length? "آماده پخشه — "+vFa(chunks.length)+" بخش کوتاه 🎧" : "آماده پخشه 🎧";
+  }
+  function stopKeepAlive(){ if(keepAlive){ clearInterval(keepAlive); keepAlive=null; } }
+  function startKeepAlive(){
+    stopKeepAlive();
+    /* رفع گیر معروف مرورگرها توی خوندن‌های طولانی */
+    keepAlive=setInterval(function(){
+      if(synth && state==="playing" && synth.speaking && !synth.paused){ synth.pause(); synth.resume(); }
+    },10000);
+  }
+  function speak(){
+    if(!synth||!chunks.length) return;
+    if(idx>=chunks.length) idx=0;
+    var myGen=++gen;
+    var u=new SpeechSynthesisUtterance(chunks[idx]);
+    u.lang="fa-IR";
+    var v=faVoice(); if(v) u.voice=v;
+    u.rate=parseFloat(rateSel.value)||1;
+    u.onend=function(){
+      if(myGen!==gen||state!=="playing") return;
+      idx++;
+      if(idx>=chunks.length){ state="done"; stopKeepAlive(); setUI(); return; }
+      setUI(); speak();
+    };
+    u.onerror=function(e){
+      if(myGen!==gen||state!=="playing") return;
+      if(e&&e.error&&e.error!=="interrupted"&&e.error!=="canceled"){
+        idx++;
+        if(idx>=chunks.length){ state="done"; stopKeepAlive(); setUI(); return; }
+      }
+      speak();
+    };
+    synth.speak(u);
+    setUI();
+  }
+  function hardStop(toIdle){
+    gen++;
+    if(synth) synth.cancel();
+    stopKeepAlive();
+    if(toIdle){ idx=0; state="idle"; }
+    setUI();
+  }
+  playBtn.addEventListener("click", function(){
+    if(!synth) return;
+    if(state==="playing"){ state="paused"; synth.pause(); stopKeepAlive(); setUI(); return; }
+    if(state==="paused"){ state="playing"; synth.resume(); startKeepAlive(); setUI(); return; }
+    if(state==="done") idx=0;
+    if(!chunks.length) chunks=buildChunks();
+    if(!chunks.length){ status.textContent="اول گزارشت ساخته بشه، بعد صداش هم آماده می‌شه 🌿"; return; }
+    state="playing"; startKeepAlive(); speak();
+  });
+  stopBtn.addEventListener("click", function(){ hardStop(true); });
+  rateSel.addEventListener("change", function(){
+    if(state!=="playing"&&state!=="paused") return;
+    gen++;
+    synth.cancel();
+    state="playing"; startKeepAlive(); speak();
+  });
+  function setMode(voice){
+    modeText.setAttribute("aria-selected", voice? "false":"true");
+    modeVoice.setAttribute("aria-selected", voice? "true":"false");
+    box.hidden=!voice;
+    if(voice){
+      if(!chunks.length) chunks=buildChunks();
+      setUI();
+      box.scrollIntoView({behavior:"smooth",block:"center"});
+    } else if(state==="playing"||state==="paused"){
+      hardStop(true);
+    }
+  }
+  modeText.addEventListener("click", function(){ setMode(false); });
+  modeVoice.addEventListener("click", function(){ setMode(true); });
+  if(synth){
+    if(typeof synth.addEventListener==="function") synth.addEventListener("voiceschanged", setUI);
+    else if("onvoiceschanged" in synth) synth.onvoiceschanged=setUI;
+  } else {
+    playBtn.disabled=true; stopBtn.disabled=true; rateSel.disabled=true;
+    if(note) note.textContent="مرورگر این دستگاه پخش صدا رو پشتیبانی نمی‌کنه؛ گزارشت رو می‌تونی از حالت «تحلیل با متن» بخونی 🌿";
+    status.textContent="پخش صدا روی این مرورگر ممکن نیست 🌿";
+  }
+  /* هر بار گزارش تازه ساخته شد، پخش قبلی قطع و متن صوتی از نو آماده می‌شه */
+  window.setupVoiceReport=function(){
+    hardStop(true);
+    chunks=buildChunks();
+    setUI();
+  };
 })();
 </script>
 </body>
