@@ -1482,6 +1482,54 @@ const SHOP_CARD_HOLDER = "مریم کاظمی سهلوانی";
   });
 })();
 
+
+/* ---------- ارسال خودکار سفارش و سبد رهاشده به فروشگاه ---------- */
+/* سفارش و سبد رهاشده اول در سرور امن فروشگاه ثبت می‌شود و از آنجا به گروه بله فروشگاه می‌رسد؛ هیچ توکنی در کد سایت نیست. */
+const ORDER_ENDPOINT = "https://edxthlgcxoazmlemzqmt.supabase.co/rest/v1/site_orders";
+const ORDER_PUBLIC_KEY = "sb_publishable_XxCRS1JLFaz5fdK9qg_xvA_CCFdLMgf";
+const siteSessionId = (function(){ try{ let v=sessionStorage.getItem("ldora-session"); if(!v){ v="s-"+Date.now().toString(36)+"-"+Math.random().toString(36).slice(2,8); sessionStorage.setItem("ldora-session",v);} return v; }catch(e){ return "s-"+Date.now().toString(36); } })();
+let orderCompleted=false, abandonedSentFor="";
+function sendSiteEvent(kind, extra){
+  try{
+    const t=cartTotals();
+    if(!t.lines.length) return;
+    const payload=Object.assign({
+      kind: kind,
+      name: ($("#o-name").value||"").trim().slice(0,120) || null,
+      phone: ($("#o-phone").value||"").trim().slice(0,30) || null,
+      address: ($("#o-address").value||"").trim().slice(0,600) || null,
+      items: t.lines.map(({p,qty})=>({name:p.name, qty:qty, price:p.price})),
+      total: t.total,
+      session_id: siteSessionId
+    }, extra||{});
+    fetch(ORDER_ENDPOINT, {
+      method:"POST", keepalive:true,
+      headers:{"apikey":ORDER_PUBLIC_KEY,"Authorization":"Bearer "+ORDER_PUBLIC_KEY,"Content-Type":"application/json","Prefer":"return=minimal"},
+      body: JSON.stringify(payload)
+    }).catch(()=>{});
+  }catch(e){}
+}
+function maybeSendAbandoned(){
+  if(orderCompleted) return;
+  const phone=($("#o-phone").value||"").replace(/[^0-9]/g,"");
+  const t=cartTotals();
+  if(phone.length<10 || !t.lines.length) return;
+  const sig=phone+"|"+t.lines.map(({p,qty})=>p.name+"x"+qty).join("|")+"|"+t.total;
+  if(sig===abandonedSentFor) return;
+  abandonedSentFor=sig;
+  sendSiteEvent("abandoned", {note:"مشتری سبد را رها کرد؛ برای پیگیری تماس بگیرید."});
+}
+let abandonedTimer=null;
+function scheduleAbandoned(){
+  clearTimeout(abandonedTimer);
+  abandonedTimer=setTimeout(maybeSendAbandoned, 90000);
+}
+["#o-name","#o-phone","#o-address"].forEach(sel=>{
+  const el=$(sel); if(el) el.addEventListener("input", scheduleAbandoned);
+});
+document.addEventListener("visibilitychange", ()=>{ if(document.visibilityState==="hidden") maybeSendAbandoned(); });
+window.addEventListener("pagehide", maybeSendAbandoned);
+
 /* ---------- ثبت سفارش ---------- */
 let lastOrderCode="", receiptFile=null;
 $("#orderBtn").addEventListener("click", ()=>{
@@ -1502,6 +1550,8 @@ $("#orderBtn").addEventListener("click", ()=>{
   $("#orderCode").textContent=lastOrderCode;
   $("#orderOut").hidden=false;
   $("#orderOut").scrollIntoView({behavior:"smooth",block:"center"});
+  orderCompleted=true;
+  sendSiteEvent("order", {code:lastOrderCode, note:(t.discount? t.label+" − "+faPrice(t.discount) : null)});
   toast("سفارشت با کد "+lastOrderCode+" ثبت شد ✓ حالا پرداخت و رسید");
 });
 /* ارسال سؤال/مشاوره به ایتا — متن کامل سؤال با نام و شماره مشتری */
