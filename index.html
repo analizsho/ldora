@@ -251,6 +251,7 @@
 
   /* فروشگاه */
   .shop-tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px;align-items:center;position:sticky;top:64px;z-index:20;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(10px);padding:10px 0;border-radius:0 0 14px 14px}
+  .search-label{font-weight:900;font-size:1rem;white-space:nowrap}
   .shop-tools input[type="search"]{flex:1;min-width:180px;border:1px solid var(--border-strong);background:var(--surface);border-radius:12px;padding:11px 15px;min-height:50px;font-size:1rem;color:var(--text)}
   #catChips{display:flex;flex-wrap:wrap;gap:7px}
   .fchip{border:1.5px solid var(--border);background:var(--surface);color:var(--dim);border-radius:14px;padding:9px 16px;font-weight:800;min-height:46px;transition:.15s;box-shadow:var(--shadow);font-size:.92rem}
@@ -258,6 +259,8 @@
   .fchip[aria-pressed="true"]{background:var(--accent);color:#fff;border-color:var(--accent);box-shadow:0 8px 20px rgba(71,113,75,.3)}
   @media (max-width:640px){
     .shop-tools{position:static}
+    .search-label{width:100%}
+    .shop-tools input[type="search"]{flex:1 1 100%;width:100%;min-width:0;font-size:16px;min-height:54px}
     #catChips{display:grid;grid-template-columns:repeat(3,1fr);width:100%}
     .fchip{padding:9px 4px;font-size:.85rem;text-align:center}
   }
@@ -684,8 +687,8 @@
   <div class="wrap site-in">
     <span class="brand"><span class="leaf" aria-hidden="true">🌿</span><span>آنالیز شو<small>آنالیز هوشمند پوست و مو لدورا</small></span></span>
     <nav class="main" aria-label="ناوبری اصلی">
-      <a href="#choose">آنالیز</a>
       <a href="#shop">فروشگاه</a>
+      <a href="#choose">آنالیز</a>
       <a href="#packs">پک‌های روتین</a>
       <a href="#club">اشتراک باشگاه</a>
       <a href="#pay">پرداخت</a>
@@ -739,9 +742,42 @@
 
 <main class="wrap">
 
+  <!-- فروشگاه -->
+  <section class="block" id="shop">
+    <div class="sec-head">
+      <div>
+        <span class="sec-label">ویترین فروشگاه</span>
+        <h2>فروشگاه تخصصی محصولات لدورا</h2>
+        <p>محصولات اصل <bdi>L'DORA</bdi> با عکس واقعی خود محصول و قیمت رسمی مصرف‌کننده <bdi>PMLM</b>. آماده‌سازی و ارسال سفارش‌ها حداکثر ۵ روز کاری 🚚</p>
+      </div>
+    </div>
+    <div class="shop-tools">
+      <label class="search-label" for="search">🔍 جست‌وجوی محصول</label>
+      <input type="search" id="search" autocomplete="off" enterkeyhint="search" placeholder="دنبال چی می‌گردی؟ مثلاً ضدآفتاب، شامپو، خاویار…" aria-label="جست‌وجوی محصول" />
+      <div id="catChips" role="group" aria-label="دسته‌بندی محصولات"></div>
+    </div>
+    <p class="small dim" id="searchCount" aria-live="polite" style="margin:12px 0 0"></p>
+    <div class="grid" id="shopGrid"></div>
+  </section>
+
+
+  <!-- تحویل -->
+  <section class="block" id="delivery">
+    <div class="sec-head">
+      <div>
+        <span class="sec-label">تحویل سفارش</span>
+        <h2>تحویل حضوری در اصفهان، ارسال پستی به شهرهای اطراف</h2>
+        <p>🏠 <b>اصفهان:</b> سفارشت رو می‌تونی <b>حضوری تحویل بگیری</b> و هزینه پست ندی.</p>
+        <p>📦 <b>شهرهای اطراف:</b> سفارش با <b>پست</b> ارسال می‌شه و هزینه پست بین <b>۲۱۰٬۰۰۰ تا ۲۵۰٬۰۰۰ تومان</b> است. هزینه دقیق پست به شهر مقصد و وزن بسته بستگی دارد و داخل همین بازه مشخص می‌شود؛ مبلغ نهایی قبل از پرداخت بهت اعلام می‌شه تا بدون غافلگیری تصمیم بگیری 🌿</p>
+        <p>آماده‌سازی و ارسال سفارش‌ها حداکثر ۵ روز کاری است.</p>
+      </div>
+    </div>
+  </section>
+
+
   <!-- انتخاب مسیر: فقط دو انتخاب -->
   <section class="block" id="choose" style="padding-top:38px">
-    <div class="sec-head"><span class="sec-label">قدم اول</span><h2>امروز قراره کدوم رو آنالیز کنیم؟</h2><p>فقط یه انتخاب داری: پوست یا مو. هرکدوم مسیر جدا و فرم مخصوص خودش رو داره — سؤال‌های پوست با سؤال‌های مو فرق می‌کنن و گزارش هرکدوم هم جدا ساخته می‌شه. فروشگاه هم پایین‌تر، جدا و سر جای خودشه؛ هر وقت خواستی خرید کنی 🌿</p></div>
+    <div class="sec-head"><span class="sec-label">قدم اول</span><h2>امروز قراره کدوم رو آنالیز کنیم؟</h2><p>فقط یه انتخاب داری: پوست یا مو. هرکدوم مسیر جدا و فرم مخصوص خودش رو داره — سؤال‌های پوست با سؤال‌های مو فرق می‌کنن و گزارش هرکدوم هم جدا ساخته می‌شه. فروشگاه هم بالای همین صفحه‌ست؛ هر وقت خواستی خرید کنی، اسم محصول رو سرچ کن 🌿</p></div>
     <div class="choice-grid">
       <button type="button" class="choice skin" id="chooseSkin" style="animation:popIn .6s .05s cubic-bezier(.22,.8,.3,1) both">
         <span class="ico" aria-hidden="true">🌿</span>
@@ -946,36 +982,6 @@
         </div>
       </div>
       <img src="assets/lizze-device.jpg" alt="دستگاه آنالیز پوست و مو Lizze مدل HAIR DECODE" loading="lazy" />
-    </div>
-  </section>
-
-  <!-- فروشگاه -->
-  <section class="block" id="shop">
-    <div class="sec-head">
-      <div>
-        <span class="sec-label">ویترین فروشگاه</span>
-        <h2>فروشگاه تخصصی محصولات لدورا</h2>
-        <p>محصولات اصل <bdi>L'DORA</bdi> با عکس واقعی خود محصول و قیمت رسمی مصرف‌کننده <bdi>PMLM</b>. آماده‌سازی و ارسال سفارش‌ها حداکثر ۵ روز کاری 🚚</p>
-      </div>
-    </div>
-    <div class="shop-tools">
-      <input type="search" id="search" placeholder="دنبال چی می‌گردی؟ مثلاً ضدآفتاب، شامپو، خاویار…" aria-label="جست‌وجوی محصول" />
-      <div id="catChips" role="group" aria-label="دسته‌بندی محصولات"></div>
-    </div>
-    <div class="grid" id="shopGrid"></div>
-  </section>
-
-
-  <!-- تحویل -->
-  <section class="block" id="delivery">
-    <div class="sec-head">
-      <div>
-        <span class="sec-label">تحویل سفارش</span>
-        <h2>تحویل حضوری در اصفهان، ارسال پستی به شهرهای اطراف</h2>
-        <p>🏠 <b>اصفهان:</b> سفارشت رو می‌تونی <b>حضوری تحویل بگیری</b> و هزینه پست ندی.</p>
-        <p>📦 <b>شهرهای اطراف:</b> سفارش با <b>پست</b> ارسال می‌شه و هزینه پست بین <b>۲۱۰٬۰۰۰ تا ۲۵۰٬۰۰۰ تومان</b> است. هزینه دقیق پست به شهر مقصد و وزن بسته بستگی دارد و داخل همین بازه مشخص می‌شود؛ مبلغ نهایی قبل از پرداخت بهت اعلام می‌شه تا بدون غافلگیری تصمیم بگیری 🌿</p>
-        <p>آماده‌سازی و ارسال سفارش‌ها حداکثر ۵ روز کاری است.</p>
-      </div>
     </div>
   </section>
 
@@ -1358,7 +1364,10 @@ function productCard(p, eager){
 }
 function renderShop(){
   const g=$("#shopGrid"); g.innerHTML="";
-  const list=PRODUCTS.filter(p => (curCat==="all"||p.cat===curCat) && (!curQ || (p.name+" "+(p.type||"")+" "+(p.desc||"")).includes(curQ)));
+  const norm=s=>String(s||"").toLowerCase().replace(/ي/g,"ی").replace(/ك/g,"ک").replace(/ة/g,"ه").replace(/[آأإ]/g,"ا").replace(/[\u200c\u200d\s]+/g,"").replace(/[۰-۹]/g,d=>"۰۱۲۳۴۵۶۷۸۹".indexOf(d)).replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d));
+  const q=norm(curQ);
+  const list=PRODUCTS.filter(p => (curCat==="all"||p.cat===curCat) && (!q || norm(p.name+" "+(p.type||"")+" "+(p.desc||"")+" "+(CATS[p.cat]||"")).includes(q)));
+  const sc=$("#searchCount"); if(sc) sc.textContent = q ? list.length.toLocaleString("fa-IR")+" محصول برای «"+curQ+"» پیدا شد" : "";
   if(!list.length){ g.innerHTML='<p class="empty">محصولی با این جست‌وجو پیدا نشد؛ یه کلمه دیگه امتحان کن 🌿</p>'; return; }
   list.forEach((p,i)=>{ const c=productCard(p); c.style.animation="popIn .55s cubic-bezier(.22,.8,.3,1) both"; c.style.animationDelay=(Math.min(i,11)*55)+"ms"; g.appendChild(c); });
 }
