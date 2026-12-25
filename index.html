@@ -1502,12 +1502,12 @@ function sendSiteEvent(kind, extra){
       total: t.total,
       session_id: siteSessionId
     }, extra||{});
-    fetch(ORDER_ENDPOINT, {
+    return fetch(ORDER_ENDPOINT, {
       method:"POST", keepalive:true,
       headers:{"apikey":ORDER_PUBLIC_KEY,"Authorization":"Bearer "+ORDER_PUBLIC_KEY,"Content-Type":"application/json","Prefer":"return=minimal"},
       body: JSON.stringify(payload)
-    }).catch(()=>{});
-  }catch(e){}
+    }).then(r=>{ if(!r.ok) throw new Error("order-save-failed"); return true; });
+  }catch(e){ return Promise.reject(e); }
 }
 function maybeSendAbandoned(){
   if(orderCompleted) return;
@@ -1517,7 +1517,7 @@ function maybeSendAbandoned(){
   const sig=phone+"|"+t.lines.map(({p,qty})=>p.name+"x"+qty).join("|")+"|"+t.total;
   if(sig===abandonedSentFor) return;
   abandonedSentFor=sig;
-  sendSiteEvent("abandoned", {note:"مشتری سبد را رها کرد؛ برای پیگیری تماس بگیرید."});
+  sendSiteEvent("abandoned", {note:"مشتری سبد را رها کرد؛ برای پیگیری تماس بگیرید."}).catch(()=>{});
 }
 let abandonedTimer=null;
 function scheduleAbandoned(){
@@ -1531,7 +1531,7 @@ document.addEventListener("visibilitychange", ()=>{ if(document.visibilityState=
 window.addEventListener("pagehide", maybeSendAbandoned);
 
 /* ---------- ثبت سفارش ---------- */
-let lastOrderCode="", receiptFile=null;
+let lastOrderCode="", receiptFile=null, lastOrderPromise=null, receiptSubmitting=false;
 $("#orderBtn").addEventListener("click", ()=>{
   const err=$("#orderErr"); err.hidden=true;
   const t=cartTotals();
@@ -1551,7 +1551,7 @@ $("#orderBtn").addEventListener("click", ()=>{
   $("#orderOut").hidden=false;
   $("#orderOut").scrollIntoView({behavior:"smooth",block:"center"});
   orderCompleted=true;
-  sendSiteEvent("order", {code:lastOrderCode, note:(t.discount? t.label+" − "+faPrice(t.discount) : null)});
+  lastOrderPromise = sendSiteEvent("order", {code:lastOrderCode, note:(t.discount? t.label+" − "+faPrice(t.discount) : null)}); lastOrderPromise.catch(()=>{});
   toast("سفارشت با کد "+lastOrderCode+" ثبت شد ✓ حالا پرداخت و رسید");
 });
 /* ارسال سؤال/مشاوره به ایتا — متن کامل سؤال با نام و شماره مشتری */
@@ -1590,6 +1590,11 @@ $("#downloadOrder").addEventListener("click", ()=>{
 $("#receiptBtn").addEventListener("click", ()=> $("#receiptInput").click());
 $("#receiptInput").addEventListener("change", e=>{
   const f=(e.target.files||[])[0]; if(!f) return;
+  if(!/^image\/(jpeg|png|webp|heic|heif|gif)$/.test(f.type||"") || f.size>8*1024*1024){
+    receiptFile=null; $("#receiptDone").disabled=true;
+    $("#receiptMsg").textContent="این فایل قبول نشد؛ عکس رسید (JPG/PNG) با حجم کمتر از ۸ مگابایت انتخاب کن 🌿";
+    $("#receiptMsg").style.color="var(--danger,#b3261e)"; return;
+  }
   receiptFile=f;
   const prev=$("#receiptPreview"); prev.innerHTML="";
   const img=document.createElement("img"); img.className="receipt-thumb"; img.src=URL.createObjectURL(f); img.alt="پیش‌نمایش رسید پرداخت";
@@ -1598,12 +1603,46 @@ $("#receiptInput").addEventListener("change", e=>{
   $("#receiptMsg").style.color="var(--accent)"; $("#receiptMsg").style.fontWeight="700";
   $("#receiptDone").disabled=false;
 });
-$("#receiptDone").addEventListener("click", ()=>{
+/* ثبت واقعی رسید: فایل در فضای خصوصی فروشگاه ذخیره و به همان سفارش وصل می‌شود؛
+   لینک عمومی ندارد و هیچ توکنی در کد سایت نیست. */
+async function submitReceipt(){
   if(!receiptFile){ toast("اول عکس رسید رو انتخاب کن 🌿"); return; }
-  $("#receiptMsg").textContent="✓ رسیدت کنار سفارش "+(lastOrderCode||"")+" ثبت شد. بعد از تأیید فروشگاه، سفارشت وارد صف ارسال می‌شه و کد رهگیری رو از چت سایت می‌گیری. ممنون از اعتمادت 🌿";
-  toast("رسیدت ثبت شد ✓ سفارشت کامل شد");
-  $("#receiptDone").disabled=true;
-});
+  if(!lastOrderCode){ toast("اول سفارشت رو ثبت کن تا رسید کنار همون سفارش بشینه 🌿"); return; }
+  if(receiptSubmitting) return;
+  receiptSubmitting=true;
+  const btn=$("#receiptDone"), msg=$("#receiptMsg");
+  btn.disabled=true; btn.textContent="در حال ثبت رسید…";
+  msg.style.color=""; msg.textContent="رسیدت داره امن ثبت می‌شه؛ چند لحظه صبر کن 🌿";
+  try{
+    if(lastOrderPromise) await lastOrderPromise;
+    const ext={"image/jpeg":"jpg","image/png":"png","image/webp":"webp","image/heic":"heic","image/heif":"heif","image/gif":"gif"}[receiptFile.type]||"jpg";
+    const path=((window.crypto&&crypto.randomUUID)?crypto.randomUUID():"xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g,c=>{const r=Math.random()*16|0;return (c==="x"?r:(r&0x3|0x8)).toString(16);}))+"."+ext;
+    const base=ORDER_ENDPOINT.replace(/\/rest\/v1\/site_orders$/,"");
+    const up=await fetch(base+"/storage/v1/object/receipts/"+path, {
+      method:"POST",
+      headers:{"apikey":ORDER_PUBLIC_KEY,"Authorization":"Bearer "+ORDER_PUBLIC_KEY,"Content-Type":receiptFile.type,"x-upsert":"false"},
+      body:receiptFile
+    });
+    if(!up.ok) throw new Error("receipt-upload-failed");
+    const rpc=await fetch(base+"/rest/v1/rpc/submit_receipt", {
+      method:"POST",
+      headers:{"apikey":ORDER_PUBLIC_KEY,"Authorization":"Bearer "+ORDER_PUBLIC_KEY,"Content-Type":"application/json"},
+      body:JSON.stringify({p_code:lastOrderCode,p_session:siteSessionId,p_path:path,p_mime:receiptFile.type,p_size:receiptFile.size})
+    });
+    if(!rpc.ok) throw new Error("receipt-link-failed");
+    const linked=await rpc.json().catch(()=>false);
+    if(linked!==true) throw new Error("receipt-link-failed");
+    msg.textContent="✓ رسیدت کنار سفارش "+lastOrderCode+" ثبت شد. وضعیت سفارشت: فیش داده شده، در انتظار تأیید فروشگاه. بعد از تأیید، سفارشت وارد صف ارسال می‌شه. ممنون از اعتمادت 🌿";
+    msg.style.color="var(--accent)"; msg.style.fontWeight="700";
+    toast("رسیدت ثبت شد ✓ فیش داده شده، در انتظار تأیید فروشگاه");
+    btn.textContent="رسید ثبت شد ✓";
+  }catch(e){
+    msg.textContent="ثبت رسید انجام نشد؛ اینترنتت رو چک کن و دوباره دکمه «رسید رو ثبت کردم» رو بزن. سفارشت سر جاشه 🌿";
+    msg.style.color="var(--danger,#b3261e)";
+    btn.disabled=false; btn.textContent="رسید رو ثبت کردم ✓";
+  }finally{ receiptSubmitting=false; }
+}
+$("#receiptDone").addEventListener("click", submitReceipt);
 
 /* ---------- چت با سارا ---------- */
 const chatPanel=$("#chatPanel"), chatMsgs=$("#chatMsgs"), chatFab=$("#chatFab");
